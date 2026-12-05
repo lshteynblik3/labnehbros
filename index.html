@@ -97,8 +97,6 @@
   <h1 class="logo" id="logo">
     <div class="bros"><img src="bros.png" alt="" width="1110" height="439"></div>
     <div class="tp"><img src="tape.webp" alt="Labneh Bros" width="1110" height="291"></div>
-    <svg class="pow l" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 L50 20 M20 52 L58 52 M20 74 L50 84"/></svg>
-    <svg class="pow r" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 L50 20 M20 52 L58 52 M20 74 L50 84"/></svg>
   </h1>
   <p class="hint">(go on, poke the tape)</p>
 
@@ -370,7 +368,7 @@ let busy=false;
 const peel=()=>{
   if(busy||reduce)return; busy=true;
   logo.classList.remove("peel"); void logo.offsetWidth; logo.classList.add("peel");
-  setTimeout(()=>{logo.classList.remove("peel");busy=false},1150);
+  setTimeout(()=>{logo.classList.remove("peel");busy=false},1350);
 };
 logo.addEventListener("click",peel);
 logo.tabIndex=0;
