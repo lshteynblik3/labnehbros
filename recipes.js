@@ -7,7 +7,7 @@ window.LB_RECIPES = [
     flavor: "original",
     time: "5 min",
     serves: "2 to 4",
-    intro: "How labneh is eaten across Syria and Lebanon, and how Luiz's mom serves it.",
+    intro: "How labneh is eaten across Syria and Lebanon, and how Narima serves it.",
     ingredients: [
       "1 cup Labneh Bros Original",
       "2 tbsp good extra-virgin olive oil",
