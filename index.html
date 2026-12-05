@@ -366,7 +366,7 @@ const igPosts=[
 ];
 if(igPosts.length){
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById("ig-grid").innerHTML=igPosts.map(u=>`<div class="frame"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>`).join("");
+  document.getElementById("ig-grid").innerHTML=igPosts.map(u=>`<div class="frame"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>`).join("");
   const sc=document.createElement("script"); sc.async=true; sc.src="https://www.instagram.com/embed.js"; document.body.appendChild(sc);
 }
 
