@@ -3,9 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Labneh Bros</title>
-<meta name="description" content="Labneh Bros: thick, tangy labneh from a family recipe out of Syria and Lebanon. A Georgia Tech food startup.">
+<title>Labneh Bros | Family-Recipe Labneh from Syria &amp; Lebanon</title>
+<meta name="description" content="Labneh Bros makes thick, tangy labneh from Luiz's family recipe out of Syria and Lebanon. Founded at Georgia Tech in Atlanta by Nicolas Lopez, Lenny Shteynblik and Luiz Penna.">
+<link rel="canonical" href="https://labnehbros.com/">
+<meta name="theme-color" content="#fdfcf8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Labneh Bros">
+<meta property="og:url" content="https://labnehbros.com/">
+<meta property="og:title" content="Labneh Bros">
+<meta property="og:description" content="Thick, tangy labneh from a family recipe out of Syria and Lebanon. Made by three friends at Georgia Tech.">
+<meta property="og:image" content="https://labnehbros.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Labneh Bros logo: three friends drawn in marker above a strip of masking tape">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Labneh Bros">
+<meta name="twitter:description" content="Thick, tangy labneh from a family recipe out of Syria and Lebanon. Made by three friends at Georgia Tech.">
+<meta name="twitter:image" content="https://labnehbros.com/og.png">
 <link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://labnehbros.com/#website",
+      "name": "Labneh Bros",
+      "url": "https://labnehbros.com/"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://labnehbros.com/#org",
+      "name": "Labneh Bros",
+      "url": "https://labnehbros.com/",
+      "logo": "https://labnehbros.com/apple-touch-icon.png",
+      "image": "https://labnehbros.com/og.png",
+      "description": "A Georgia Tech food startup making labneh from a family recipe out of Syria and Lebanon.",
+      "address": {"@type": "PostalAddress", "addressLocality": "Atlanta", "addressRegion": "GA", "addressCountry": "US"},
+      "founder": [
+        {"@type": "Person", "name": "Nicolas Lopez", "email": "mailto:nico@labnehbros.com"},
+        {"@type": "Person", "name": "Lenny Shteynblik", "email": "mailto:lenny@labnehbros.com"},
+        {"@type": "Person", "name": "Luiz Penna", "email": "mailto:luiz@labnehbros.com"}
+      ],
+      "sameAs": ["https://www.instagram.com/labnehbros/"]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -50,6 +95,7 @@ nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1) rotate(-
 
 /* hero */
 .hero{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(40px,6vw,80px);text-align:center;overflow:hidden}
+h1.logo{font-size:inherit;line-height:0}
 .logo{position:relative;width:min(860px,100%);margin:0 auto;aspect-ratio:1110/730;cursor:pointer;--mx:0;--my:0;-webkit-tap-highlight-color:transparent}
 .logo .bros{position:absolute;left:0;top:0;width:100%;transform:translate(calc(var(--mx)*10px),calc(var(--my)*6px))}
 .logo .bros img{animation:draw 1.1s steps(14,end) .15s both,boil .5s steps(1,end) 1.6s infinite}
@@ -72,7 +118,7 @@ nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1) rotate(-
 .logo.peel .pow{animation:pow .5s ease-out .85s both}
 @keyframes pow{0%{opacity:0;scale:.4}40%{opacity:1;scale:1.1}100%{opacity:0;scale:1.25}}
 .hint{font-size:16px;color:var(--soft);margin:4px auto 0;transform:rotate(-1deg)}
-.lede{font-size:clamp(22px,2.6vw,28px);max-width:30ch;margin:22px auto 0;line-height:1.35}
+.lede{font-family:"Gochi Hand",cursive;font-size:clamp(22px,2.6vw,28px);max-width:30ch;margin:22px auto 0;line-height:1.35}
 .sticker{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 22px 12px;font-family:"Gochi Hand",cursive;font-size:23px;transform:rotate(1.8deg)}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
@@ -158,6 +204,20 @@ svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
 .mails .tape:nth-child(2){--r:1.2deg}
 .mails .tape:nth-child(3){--r:-.6deg}
 .mails .who{font-family:"Gochi Hand",cursive;font-size:24px;display:block}
+/* instagram */
+.ig-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;margin-bottom:24px}
+.ig-top .tapehead{margin-bottom:0}
+.handle{display:inline-flex;align-items:center;gap:12px;font-family:"Gochi Hand",cursive;font-size:clamp(26px,3vw,34px);text-decoration:none;padding:8px 22px 10px;min-height:44px;transform:rotate(-1.5deg);transition:transform .2s}
+.handle:hover{transform:rotate(1deg) scale(1.04)}
+.handle svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(22px,3vw,40px);align-items:start}
+.ig-grid .frame{padding:12px;--r:-1.2deg}
+.ig-grid .frame:nth-child(2n){--r:1.4deg}
+.ig-grid .frame:hover{transform:rotate(var(--r))}
+.ig-grid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:none!important;box-shadow:none!important;border:0!important}
+.ig-empty{display:block;text-decoration:none;--r:-.8deg}
+.ig-empty .photo{aspect-ratio:auto;min-height:170px;font-family:"Gochi Hand",cursive;font-size:clamp(24px,3vw,32px);color:var(--ink);text-align:center;padding:20px}
+footer a{color:#f6f3ea}
 footer{background:var(--ink);color:#bdb7aa;padding:26px max(5vw,16px) 40px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:17px;border-top:2px dashed #3a3a3a}
 footer img{width:120px;transform:rotate(-2deg)}
 
@@ -175,6 +235,7 @@ footer img{width:120px;transform:rotate(-2deg)}
     <li><a href="#labneh">The labneh</a></li>
     <li><a href="#story">Our story</a></li>
     <li><a href="#bros">The bros</a></li>
+    <li><a href="#instagram">Instagram</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -203,15 +264,15 @@ footer img{width:120px;transform:rotate(-2deg)}
     <path pathLength="1" d="M40 66 l2 0 M58 72 l2 0 M76 64 l2 0"/>
   </svg>
 
-  <div class="logo" id="logo" role="img" aria-label="Labneh Bros logo: three friends drawn in marker above a strip of masking tape">
+  <h1 class="logo" id="logo">
     <div class="bros"><img src="bros.png" alt="" width="1110" height="439"></div>
-    <div class="tp"><img src="tape.webp" alt="" width="1110" height="291"></div>
+    <div class="tp"><img src="tape.webp" alt="Labneh Bros" width="1110" height="291"></div>
     <svg class="pow l" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 L50 20 M20 52 L58 52 M20 74 L50 84"/></svg>
     <svg class="pow r" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 L50 20 M20 52 L58 52 M20 74 L50 84"/></svg>
-  </div>
+  </h1>
   <p class="hint">(go on, poke the tape)</p>
 
-  <h1 class="lede">Thick, tangy labneh from a family recipe out of Syria and Lebanon. Made by three friends at Georgia Tech.</h1>
+  <p class="lede">Thick, tangy labneh from a family recipe out of Syria and Lebanon. Made by three friends at Georgia Tech.</p>
   <div class="sticker tape"><span class="dot" aria-hidden="true"></span>Right now: bringing it to production</div>
 </header>
 
@@ -267,7 +328,7 @@ footer img{width:120px;transform:rotate(-2deg)}
     <div>
       <h2 class="tapehead tape r">Our story</h2>
       <p>It starts in Luiz's family. The labneh we make is their recipe, carried through generations from Syria and Lebanon, made the way they've always made it.</p>
-      <p>At Georgia Tech, Luiz, Nico and Lenny decided it deserved to be on more tables than just theirs. So now we're three students figuring out how to make a family recipe at scale without losing what makes it good.</p>
+      <p>At Georgia Tech, Luiz, Nico and Lenny decided it deserved to be on more tables than just theirs. That's how Labneh Bros started. Now we're three students figuring out how to make a family recipe at scale without losing what makes it good.</p>
       <!-- REPLACE: the full story goes here -->
       <div class="blank"><b>More soon.</b> The full story, with photos from the family kitchen, is on its way.</div>
     </div>
@@ -284,7 +345,41 @@ footer img{width:120px;transform:rotate(-2deg)}
   <div class="stamp" aria-hidden="true">THIS SIDE UP<br>keep cold</div>
   <div class="wrap">
     <h2 class="tapehead tape">The bros</h2>
-    <div class="cards" id="cards"></div>
+    <div class="cards">
+      <article class="frame card">
+        <!-- REPLACE: swap with <img src="nico.jpg" alt="Nicolas Lopez, co-founder of Labneh Bros"> -->
+        <div class="photo">photo of Nico soon</div>
+        <div class="who">
+          <h3>Nicolas Lopez</h3>
+          <p class="role">Co-founder</p>
+          <!-- REPLACE: Nico's bio -->
+          <p class="bio">A few lines about Nico go here.</p>
+          <div class="mail"><a href="mailto:nico@labnehbros.com">nico@labnehbros.com</a><button class="copy" type="button" data-copy="nico@labnehbros.com">copy</button></div>
+        </div>
+      </article>
+      <article class="frame card">
+        <!-- REPLACE: swap with <img src="lenny.jpg" alt="Lenny Shteynblik, co-founder of Labneh Bros"> -->
+        <div class="photo">photo of Lenny soon</div>
+        <div class="who">
+          <h3>Lenny Shteynblik</h3>
+          <p class="role">Co-founder</p>
+          <!-- REPLACE: Lenny's bio -->
+          <p class="bio">A few lines about Lenny go here.</p>
+          <div class="mail"><a href="mailto:lenny@labnehbros.com">lenny@labnehbros.com</a><button class="copy" type="button" data-copy="lenny@labnehbros.com">copy</button></div>
+        </div>
+      </article>
+      <article class="frame card">
+        <!-- REPLACE: swap with <img src="luiz.jpg" alt="Luiz Penna, co-founder of Labneh Bros"> -->
+        <div class="photo">photo of Luiz soon</div>
+        <div class="who">
+          <h3>Luiz Penna</h3>
+          <p class="role">Co-founder</p>
+          <!-- REPLACE: Luiz's bio -->
+          <p class="bio">A few lines about Luiz go here.</p>
+          <div class="mail"><a href="mailto:luiz@labnehbros.com">luiz@labnehbros.com</a><button class="copy" type="button" data-copy="luiz@labnehbros.com">copy</button></div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -313,40 +408,52 @@ footer img{width:120px;transform:rotate(-2deg)}
   </div>
 </section>
 
+<section class="band paper" id="instagram">
+  <div class="wrap">
+    <div class="ig-top">
+      <h2 class="tapehead tape r">On Instagram</h2>
+      <a class="handle tape" href="https://www.instagram.com/labnehbros/" target="_blank" rel="me noopener">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 5 Q5 5 5 12 L5 28 Q5 35 12 35 L28 35 Q35 35 35 28 L35 12 Q35 5 28 5 Z"/><path d="M20 13 Q27 13 27 20 Q27 27 20 27 Q13 27 13 20 Q13 14 21 13"/><path d="M29 10.5 l.5 0"/></svg>
+        @labnehbros
+      </a>
+    </div>
+    <div class="ig-grid" id="ig-grid">
+      <a class="frame ig-empty" href="https://www.instagram.com/labnehbros/" target="_blank" rel="noopener">
+        <div class="photo">See what we're making on Instagram →</div>
+        <div class="cap">follow @labnehbros</div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="band dark" id="contact">
   <div class="wrap">
     <h2 class="tapehead tape">Say hi</h2>
-    <p class="lede2">Want to try it, stock it, or help us get it made? Write to any of us.</p>
-    <div class="mails" id="mails"></div>
+    <p class="lede2">Want to try it, stock it, or help us get it made? Write to any of us, or DM us on Instagram at <a href="https://www.instagram.com/labnehbros/" rel="me">@labnehbros</a>.</p>
+    <div class="mails">
+      <div class="tape"><span class="who">Nico</span><div class="mail"><a href="mailto:nico@labnehbros.com">nico@labnehbros.com</a><button class="copy" type="button" data-copy="nico@labnehbros.com">copy</button></div></div>
+      <div class="tape"><span class="who">Lenny</span><div class="mail"><a href="mailto:lenny@labnehbros.com">lenny@labnehbros.com</a><button class="copy" type="button" data-copy="lenny@labnehbros.com">copy</button></div></div>
+      <div class="tape"><span class="who">Luiz</span><div class="mail"><a href="mailto:luiz@labnehbros.com">luiz@labnehbros.com</a><button class="copy" type="button" data-copy="luiz@labnehbros.com">copy</button></div></div>
+    </div>
   </div>
 </section>
 
 <footer>
   <img src="tape.webp" alt="Labneh Bros">
-  <span>© <span id="yr">2026</span> Labneh Bros · Georgia Tech, Atlanta</span>
+  <span>© <span id="yr">2026</span> Labneh Bros · Georgia Tech, Atlanta · <a href="https://www.instagram.com/labnehbros/" rel="me">Instagram</a></span>
 </footer>
 
 <script>
 {
-const bros=[
-  {name:"Nicolas Lopez",short:"Nico",email:"nico@labnehbros.com",bio:""},
-  {name:"Lenny Shteynblik",short:"Lenny",email:"lenny@labnehbros.com",bio:""},
-  {name:"Luiz Penna",short:"Luiz",email:"luiz@labnehbros.com",bio:""}
+// Instagram posts to show. Paste post links here, e.g. "https://www.instagram.com/p/ABC123xyz/".
+// Leave the list empty to show the "follow us" card instead.
+const igPosts=[
 ];
-// To add a bio: fill in bio:"..." above. To add a photo: add photo:"nico.jpg".
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mail=b=>`<div class="mail"><a href="mailto:${esc(b.email)}">${esc(b.email)}</a><button class="copy" type="button" data-copy="${esc(b.email)}">copy</button></div>`;
-document.getElementById("cards").innerHTML=bros.map(b=>`
-  <article class="frame card">
-    <div class="photo">${b.photo?`<img src="${esc(b.photo)}" alt="${esc(b.name)}">`:`photo of ${esc(b.short)} soon`}</div>
-    <div class="who">
-      <h3>${esc(b.name)}</h3>
-      <p class="role">Co-founder</p>
-      <p class="bio">${b.bio?esc(b.bio):`A few lines about ${esc(b.short)} go here.`}</p>
-      ${mail(b)}
-    </div>
-  </article>`).join("");
-document.getElementById("mails").innerHTML=bros.map(b=>`<div class="tape"><span class="who">${esc(b.short)}</span>${mail(b)}</div>`).join("");
+if(igPosts.length){
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("ig-grid").innerHTML=igPosts.map(u=>`<div class="frame"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>`).join("");
+  const sc=document.createElement("script"); sc.async=true; sc.src="https://www.instagram.com/embed.js"; document.body.appendChild(sc);
+}
 document.getElementById("yr").textContent=new Date().getFullYear();
 
 document.addEventListener("click",e=>{
