@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Eat Labneh | Recipes and Ideas | Labneh Bros</title>
+<meta name="description" content="How to eat labneh: the classic plate with olive oil and za'atar, easy swaps for cream cheese, and recipes for our Original, Honey Truffle and Guava flavors.">
+<link rel="canonical" href="https://labnehbros.com/eat.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Labneh Bros">
+<meta property="og:title" content="How to eat labneh | Labneh Bros">
+<meta property="og:description" content="Recipes and easy swaps for cream cheese, from the classic plate to Honey Truffle toast.">
+<meta property="og:image" content="https://labnehbros.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="./" class="brand" aria-label="Labneh Bros home"><img src="tape.webp" alt="Labneh Bros" width="1110" height="291"></a>
+  <ul>
+    <li><a href="./#story">Our story</a></li>
+    <li><a href="eat.html" aria-current="page">How to eat it</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="find.html">Find us</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="band paper pagehead">
+  <div class="wrap">
+    <svg class="doodle drawme" viewBox="0 0 120 100" aria-hidden="true">
+      <path pathLength="1" d="M8 46 Q60 40 112 46 Q104 88 60 90 Q16 88 8 46Z"/>
+      <path pathLength="1" d="M30 44 Q44 24 62 32 Q80 22 92 44"/>
+      <path pathLength="1" class="oil" d="M48 38 Q60 30 74 38"/>
+      <path pathLength="1" d="M40 66 l2 0 M58 72 l2 0 M76 64 l2 0"/>
+    </svg>
+    <h1 class="tapehead tape">How to eat labneh</h1>
+    <p class="intro">Anywhere you'd use cream cheese, and plenty of places you wouldn't. Start with the quick swaps, then try the recipes.</p>
+  </div>
+</header>
+
+<section class="band" id="swaps">
+  <div class="wrap">
+    <h2 class="tapehead tape r">Quick swaps</h2>
+    <div class="ideas">
+      <div class="tape"><b>On a bagel</b>Use it exactly like cream cheese. Cucumber, red onion, everything seasoning.</div>
+      <div class="tape"><b>As a dip</b>Olive oil, za'atar, warm pita. That's the whole recipe.</div>
+      <div class="tape"><b>Instead of sour cream</b>On tacos, baked potatoes and chili.</div>
+      <div class="tape"><b>In a sandwich</b>Spread it where you'd use mayo. Great with turkey or roasted veggies.</div>
+      <div class="tape"><b>On a cracker</b>Guava labneh on a salty cracker is a whole snack.</div>
+      <div class="tape"><b>With fruit</b>Honey Truffle with apples, pears or figs.</div>
+      <div class="tape"><b>In pasta</b>Off the heat, stir a big spoonful into hot pasta with lemon and black pepper.</div>
+      <div class="tape"><b>On soup</b>A cold dollop on hot lentil or tomato soup.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="recipes">
+  <div class="wrap">
+    <h2 class="tapehead tape">Recipes</h2>
+    <div class="chips" role="group" aria-label="Filter recipes by flavor">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="original" aria-pressed="false">Original</button>
+      <button class="chip" type="button" data-f="honey" aria-pressed="false">Honey Truffle</button>
+      <button class="chip" type="button" data-f="guava" aria-pressed="false">Guava</button>
+    </div>
+    <div class="recipes" id="recipe-list"></div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2 class="tapehead tape r">How do you eat it?</h2>
+    <p class="lede2">Got a combo we need to try? Send it over and we might add it here, with credit.</p>
+    <p style="margin-top:24px"><a class="btn" href="feedback.html?type=recipe">send us your recipe</a></p>
+  </div>
+</section>
+
+<footer>
+  <img src="tape.webp" alt="Labneh Bros" width="1110" height="291">
+  <span>© <span id="yr">2026</span> Labneh Bros · Georgia Tech, Atlanta · <a href="https://www.instagram.com/labnehbros/" rel="me">Instagram</a> · <a href="contact.html">Contact</a></span>
+</footer>
+
+<script src="site.js"></script>
+<script src="recipes.js"></script>
+<script>
+{
+const NAMES={original:"Original",honey:"Honey Truffle",guava:"Guava",any:"Any flavor"};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list=document.getElementById("recipe-list");
+const all=window.LB_RECIPES||[];
+const render=f=>{
+  const rs=all.filter(r=>f==="all"||r.flavor===f||r.flavor==="any");
+  list.innerHTML=rs.length?rs.map(r=>`
+    <article class="recipe">
+      <span class="fl ${esc(r.flavor)}">${esc(NAMES[r.flavor]||r.flavor)}</span>
+      <h3>${esc(r.title)}</h3>
+      <div class="meta"><span>${esc(r.time)}</span><span>serves ${esc(r.serves)}</span></div>
+      ${r.intro?`<p>${esc(r.intro)}</p>`:""}
+      <h4>You'll need</h4>
+      <ul>${r.ingredients.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+      <h4>Make it</h4>
+      <ol>${r.steps.map(i=>`<li>${esc(i)}</li>`).join("")}</ol>
+    </article>`).join(""):`<p class="empty">No recipes for this flavor yet. Got one? <a href="feedback.html?type=recipe">Send it to us.</a></p>`;
+};
+document.querySelector(".chips").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b)return;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
+  render(b.dataset.f);
+});
+render("all");
+}
+</script>
+</body>
+</html>

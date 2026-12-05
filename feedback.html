@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback and Suggestions | Labneh Bros</title>
+<meta name="description" content="Tried Labneh Bros? Tell us what you think, pitch a new flavor, or send us how you eat your labneh.">
+<link rel="canonical" href="https://labnehbros.com/feedback.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Labneh Bros">
+<meta property="og:title" content="Feedback and suggestions | Labneh Bros">
+<meta property="og:description" content="Tell us what you think, pitch a new flavor, or send us your recipe.">
+<meta property="og:image" content="https://labnehbros.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="./" class="brand" aria-label="Labneh Bros home"><img src="tape.webp" alt="Labneh Bros" width="1110" height="291"></a>
+  <ul>
+    <li><a href="./#story">Our story</a></li>
+    <li><a href="eat.html">How to eat it</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="find.html">Find us</a></li>
+    <li><a href="feedback.html" aria-current="page">Feedback</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="band paper pagehead">
+  <div class="wrap">
+    <svg class="doodle drawme" viewBox="0 0 100 100" aria-hidden="true">
+      <path pathLength="1" d="M14 18 Q50 8 86 18 Q92 44 84 62 Q60 70 44 68 L26 88 L30 66 Q14 60 10 44 Q8 28 14 18Z"/>
+      <path pathLength="1" class="red" d="M34 40 l1 0 M50 40 l1 0 M66 40 l1 0"/>
+    </svg>
+    <h1 class="tapehead tape">Feedback and suggestions</h1>
+    <p class="intro">Tried our labneh? Got a flavor we should make next? A way you eat it that we haven't thought of? We read everything.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap formwrap">
+    <form class="lb" data-subject="Labneh Bros feedback" data-thanks="Thank you! We read every one." novalidate>
+      <div class="row2">
+        <div class="field"><label for="fb-name">Name <span class="opt">(optional)</span></label><input type="text" id="fb-name" name="name" autocomplete="name"></div>
+        <div class="field"><label for="fb-email">Email <span class="opt">(optional, if you want a reply)</span></label><input type="email" id="fb-email" name="email" autocomplete="email"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="fb-type">What's it about?</label>
+          <select id="fb-type" name="about">
+            <option value="Our labneh">Our labneh</option>
+            <option value="Flavor idea">A flavor idea</option>
+            <option value="Recipe idea">A recipe or way to eat it</option>
+            <option value="Where to sell">Where we should sell it</option>
+            <option value="Website or games">The website or games</option>
+            <option value="Other">Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fb-flavor">Which flavor? <span class="opt">(optional)</span></label>
+          <select id="fb-flavor" name="flavor">
+            <option value="">Not about a flavor</option>
+            <option>Original</option>
+            <option>Honey Truffle</option>
+            <option>Guava</option>
+            <option>Beetroot Lemon (RIP)</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend>How would you rate it? <span class="opt">(optional)</span></legend>
+        <div class="spoons">
+          <input type="radio" name="rating" id="r1" value="1 / 5"><label for="r1">1</label>
+          <input type="radio" name="rating" id="r2" value="2 / 5"><label for="r2">2</label>
+          <input type="radio" name="rating" id="r3" value="3 / 5"><label for="r3">3</label>
+          <input type="radio" name="rating" id="r4" value="4 / 5"><label for="r4">4</label>
+          <input type="radio" name="rating" id="r5" value="5 / 5"><label for="r5">5</label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="fb-msg">Tell us</label><textarea id="fb-msg" name="message" required placeholder="What did you love, what would you change, what should we make next?"></textarea></div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn ink" type="submit">send feedback</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="aside">
+      <div class="tape">
+        <h3>Things we'd love to hear</h3>
+        <ul>
+          <li>Flavors you want us to make</li>
+          <li>Stores you'd want to find us in</li>
+          <li>How you eat it (we might add it to <a href="eat.html">our recipes</a>)</li>
+          <li>Honest takes. We can handle it.</li>
+        </ul>
+      </div>
+      <div class="tape">
+        <h3>Need an answer?</h3>
+        <p style="margin:0">For orders, stocking or anything else, use the <a href="contact.html">contact page</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="tape.webp" alt="Labneh Bros" width="1110" height="291">
+  <span>© <span id="yr">2026</span> Labneh Bros · Georgia Tech, Atlanta · <a href="https://www.instagram.com/labnehbros/" rel="me">Instagram</a> · <a href="contact.html">Contact</a></span>
+</footer>
+
+<script>
+{
+// ?type=recipe preselects the recipe option (used by the How to eat it page)
+const t=new URLSearchParams(location.search).get("type");
+const map={recipe:"Recipe idea",flavor:"Flavor idea",store:"Where to sell"};
+if(map[t])document.getElementById("fb-type").value=map[t];
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>

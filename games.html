@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Labneh Games | Labneh Bros</title>
+<meta name="description" content="Four free daily games from Labneh Bros: guess the food word, labneh trivia, a kitchen word scramble, and Chip Fight. New puzzles every day.">
+<link rel="canonical" href="https://labnehbros.com/games.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Labneh Bros">
+<meta property="og:title" content="Daily labneh games | Labneh Bros">
+<meta property="og:description" content="Strainer, Trivia, Scramble and Chip Fight. New puzzles every day.">
+<meta property="og:image" content="https://labnehbros.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="./" class="brand" aria-label="Labneh Bros home"><img src="tape.webp" alt="Labneh Bros" width="1110" height="291"></a>
+  <ul>
+    <li><a href="./#story">Our story</a></li>
+    <li><a href="eat.html">How to eat it</a></li>
+    <li><a href="games.html" aria-current="page">Games</a></li>
+    <li><a href="find.html">Find us</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="band paper">
+  <div class="wrap">
+    <h1 class="tapehead tape" style="font-size:clamp(38px,5.4vw,58px)">Daily games</h1>
+    <p class="small" style="margin-top:-12px">New puzzles every day at midnight, the same for everyone. <span id="next-in"></span></p>
+
+    <div class="gtabs" role="tablist" aria-label="Games">
+      <button class="gtab" role="tab" id="tab-word" aria-controls="word" data-g="word"><b>Strainer</b><span>guess the food word</span></button>
+      <button class="gtab" role="tab" id="tab-trivia" aria-controls="trivia" data-g="trivia"><b>Trivia</b><span>5 questions a day</span></button>
+      <button class="gtab" role="tab" id="tab-scramble" aria-controls="scramble" data-g="scramble"><b>Scramble</b><span>unscramble 5 words</span></button>
+      <button class="gtab" role="tab" id="tab-chips" aria-controls="chips" data-g="chips"><b>Chip Fight</b><span>guard the chips</span></button>
+    </div>
+
+    <section class="game" id="word" role="tabpanel" aria-labelledby="tab-word">
+      <div class="board">
+        <div class="ghead"><h2>Strainer <span class="small daynum"></span></h2><p>Guess the five-letter food word in six tries.</p></div>
+        <div class="gmsg" id="w-msg" aria-live="polite"></div>
+        <div class="wgrid" id="w-grid"></div>
+        <div class="gend" id="w-end"></div>
+        <div class="kbd" id="w-kbd"></div>
+        <p class="small" style="text-align:center;margin:18px auto 0">Green: right letter, right spot. Gold: in the word, wrong spot. Grey: not in the word.</p>
+        <div class="stats" id="word-stats"></div>
+      </div>
+    </section>
+
+    <section class="game" id="trivia" role="tabpanel" aria-labelledby="tab-trivia">
+      <div class="board">
+        <div class="ghead"><h2>Trivia <span class="small daynum"></span></h2><p>Labneh, the Levant, and the three of us.</p></div>
+        <div id="t-body"></div>
+        <div class="dots" id="t-dots"></div>
+        <div class="stats" id="trivia-stats"></div>
+      </div>
+    </section>
+
+    <section class="game" id="scramble" role="tabpanel" aria-labelledby="tab-scramble">
+      <div class="board">
+        <div class="ghead"><h2>Scramble <span class="small daynum"></span></h2><p>Five kitchen words, all mixed up. Hints cost a point.</p></div>
+        <div id="s-body"></div>
+        <div class="stats" id="scramble-stats"></div>
+      </div>
+    </section>
+
+    <section class="game" id="chips" role="tabpanel" aria-labelledby="tab-chips">
+      <div class="board">
+        <div class="ghead"><h2>Chip Fight <span class="small daynum"></span></h2><p>Back in school, everyone fought for a chip with Luiz's mom's labneh. Protect the bowl.</p></div>
+        <div class="hud"><span id="c-chips">chips: 8</span><span id="c-score">swatted: 0</span><span id="c-best">today's best: 0</span></div>
+        <div class="arena" id="arena">
+          <canvas id="c-canvas" aria-label="Chip Fight game board: a bowl of labneh surrounded by chips, with hands reaching in"></canvas>
+          <div class="over" id="c-over">
+            <div>
+              <h3 id="c-title">Hands off the chips!</h3>
+              <p id="c-text">Tap or click the hands before they grab a chip. You have 8 chips. They get faster.</p>
+              <button class="btn ink" type="button" id="c-play">play</button>
+              <div id="c-share"></div>
+            </div>
+          </div>
+        </div>
+        <div class="stats" id="chips-stats"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <img src="tape.webp" alt="Labneh Bros" width="1110" height="291">
+  <span>© <span id="yr">2026</span> Labneh Bros · Georgia Tech, Atlanta · <a href="https://www.instagram.com/labnehbros/" rel="me">Instagram</a> · <a href="contact.html">Contact</a></span>
+</footer>
+
+<script src="site.js"></script>
+<script src="games.js"></script>
+</body>
+</html>

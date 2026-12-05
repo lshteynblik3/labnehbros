@@ -1,0 +1,349 @@
+/* VOICE  occasion: a friendly, homemade food brand, loud but warm
+   IDEA   a sketchbook page / kitchen corkboard: sharpie drawings, masking tape, taped polaroids, a cardboard shipping box
+   PICTURE the logo itself, animated in layers: the bros get "drawn" in, the tape slaps on, click to peel it
+   COLOUR paper white, sharpie black, masking-tape beige, cardboard kraft band, sumac red for marker marks
+   TYPE   Gochi Hand (marker print, like the logo) + Patrick Hand for text
+   LAYOUT laptop: logo big across the top, line + status sticker under it; phone: logo full width, then text */
+:root{color-scheme:light;--bg:#fdfcf8;--ink:#151515;--soft:#5a5650;--tape:#ebe3d0;--tape2:#ddd2ba;--kraft:#c79d6b;--kraft2:#b88a57;--red:#c2272d;--oil:#c99a1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Gochi Hand","Patrick Hand",cursive;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}
+h3{font-size:30px}
+p{margin:0 0 .8em;max-width:62ch}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.paper{background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.2px);background-size:22px 22px}
+
+/* masking tape */
+.tape{background:var(--tape) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");clip-path:polygon(0 4%,1.5% 18%,.4% 33%,2% 50%,.3% 66%,1.8% 82%,.5% 100%,99.5% 97%,98.2% 84%,99.7% 68%,98% 52%,99.6% 35%,98.4% 18%,100% 2%);box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.tapehead{display:inline-block;padding:.22em .7em .3em;transform:rotate(-1.6deg);margin-bottom:28px}
+.tapehead.r{transform:rotate(1.3deg)}
+.slap{animation:slap .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slap{0%{transform:translateY(-36px) rotate(-9deg) scale(1.12);opacity:0}60%{opacity:1}100%{transform:rotate(var(--rot,-1.6deg))}}
+.tapehead.r.slap{--rot:1.3deg}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q50 1 100 4.5 T200 3.5 T300 4.5 T400 3' fill='none' stroke='%23151515' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.brand{display:block;width:132px;transform:rotate(-2deg);transition:transform .25s}
+.brand:hover{transform:rotate(2deg) scale(1.05)}
+nav ul{display:flex;gap:clamp(12px,2.4vw,30px);list-style:none;margin:0;padding:0;flex-wrap:wrap;font-family:"Gochi Hand",cursive;font-size:21px}
+nav ul a{text-decoration:none;position:relative;padding:8px 0;display:inline-block}
+nav ul a::after{content:"";position:absolute;left:-4%;right:-4%;bottom:6px;height:7px;background:var(--red);opacity:.85;border-radius:4px;transform:scaleX(0) rotate(-2deg);transform-origin:left;transition:transform .25s}
+nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1) rotate(-2deg)}
+
+/* hero */
+.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(40px,6vw,80px);text-align:center;overflow:hidden}
+h1.logo{font-size:inherit;line-height:0}
+.logo{position:relative;width:min(860px,100%);margin:0 auto;aspect-ratio:1110/730;cursor:pointer;--mx:0;--my:0;-webkit-tap-highlight-color:transparent}
+.logo .bros{position:absolute;left:0;top:0;width:100%;transform:translate(calc(var(--mx)*10px),calc(var(--my)*6px))}
+.logo .bros img{animation:draw 1.1s steps(14,end) .15s both,boil .5s steps(1,end) 1.6s infinite}
+.logo .tp{position:absolute;left:0;top:60.14%;width:100%;transform:translate(calc(var(--mx)*-7px),calc(var(--my)*-3px));z-index:2}
+.logo .tp img{transform-origin:50% 0;animation:tapein .7s cubic-bezier(.2,1.5,.35,1) 1.15s both}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes boil{0%{transform:none}25%{transform:translate(.6px,-.5px) rotate(.25deg)}50%{transform:translate(-.5px,.4px) rotate(-.2deg)}75%{transform:translate(.4px,.6px)}}
+@keyframes tapein{0%{transform:translateY(-140%) rotate(-14deg) scale(1.2);opacity:0}45%{opacity:1}100%{transform:none}}
+.logo.flinch .bros{animation:flinch .4s ease-out}
+@keyframes flinch{0%{translate:0 0}35%{translate:0 7px}100%{translate:0 0}}
+.logo.peel .tp img{animation:peel 1.1s cubic-bezier(.3,1.3,.4,1)}
+.logo.peel .bros{animation:peek 1.1s ease-in-out}
+@keyframes peel{0%{transform:none}30%{transform:translate(4%,-30%) rotate(9deg)}55%{transform:translate(3%,-34%) rotate(7deg)}80%{transform:translateY(-4%) rotate(-2deg)}100%{transform:none}}
+@keyframes peek{0%,100%{translate:0 0}30%,60%{translate:0 -9%}}
+.pow{position:absolute;z-index:3;width:13%;pointer-events:none;opacity:0}
+.pow path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.pow.l{left:-4%;top:62%;transform:scaleX(-1)}
+.pow.r{right:-4%;top:62%}
+.logo .pow{animation:pow .5s ease-out 1.55s both}
+.logo.peel .pow{animation:pow .5s ease-out .85s both}
+@keyframes pow{0%{opacity:0;scale:.4}40%{opacity:1;scale:1.1}100%{opacity:0;scale:1.25}}
+.hint{font-size:16px;color:var(--soft);margin:4px auto 0;transform:rotate(-1deg)}
+.lede{font-family:"Gochi Hand",cursive;font-size:clamp(22px,2.6vw,28px);max-width:30ch;margin:22px auto 0;line-height:1.35}
+.sticker{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 22px 12px;font-family:"Gochi Hand",cursive;font-size:23px;transform:rotate(1.8deg)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.doodle{position:absolute;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.doodle .red{stroke:var(--red)}
+.doodle .oil{stroke:var(--oil)}
+.d1{left:4%;top:16%;width:clamp(70px,10vw,130px);transform:rotate(-14deg)}
+.d2{right:5%;top:12%;width:clamp(60px,8vw,110px);transform:rotate(12deg)}
+.d3{left:7%;bottom:12%;width:clamp(56px,7vw,90px)}
+.d4{right:8%;bottom:16%;width:clamp(70px,9vw,120px);transform:rotate(-8deg)}
+svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
+.ink svg [pathLength]{animation:ink 1.3s ease-out both}
+@keyframes ink{from{stroke-dashoffset:1}}
+
+/* marquee */
+.marq{overflow:hidden;transform:rotate(-1.4deg);margin:0 -2vw;padding:14px 0 16px;font-family:"Gochi Hand",cursive;font-size:clamp(22px,2.6vw,30px);white-space:nowrap;clip-path:none}
+.marq div{display:inline-flex;gap:28px;padding-right:28px;animation:roll 32s linear infinite}
+.marq span::after{content:"*";margin-left:28px;color:var(--red)}
+@keyframes roll{to{transform:translateX(-100%)}}
+
+/* labneh section */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;text-align:center}
+.steps svg{width:100%;max-width:150px;margin:0 auto;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.steps .oil{stroke:var(--oil)}
+.steps .red{stroke:var(--red)}
+.steps b{display:block;font-family:"Gochi Hand",cursive;font-weight:400;font-size:24px}
+.steps small{font-size:16px;color:var(--soft)}
+.frame{background:#fff;padding:14px 14px 0;box-shadow:0 2px 3px rgba(0,0,0,.1),0 14px 26px -12px rgba(0,0,0,.25);position:relative;transform:rotate(var(--r,2deg));transition:transform .3s}
+.frame:hover{transform:rotate(0) translateY(-6px)}
+.frame::before{content:"";position:absolute;top:-16px;left:50%;width:42%;height:32px;translate:-50% 0;rotate:-3deg;background:var(--tape);opacity:.93;clip-path:polygon(0 6%,2% 30%,0 55%,2% 80%,0 100%,100% 96%,98% 70%,100% 45%,98% 20%,100% 0)}
+.photo{aspect-ratio:4/5;background:repeating-linear-gradient(-45deg,transparent 0 13px,rgba(0,0,0,.05) 13px 15px),#f3f0e8;display:grid;place-items:center;color:var(--soft);font-size:18px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.frame figcaption,.frame .cap{font-family:"Gochi Hand",cursive;font-size:22px;padding:10px 4px 14px;text-align:center}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);padding-top:16px}
+.pics .frame{padding:10px 10px 0}
+.pics .photo{aspect-ratio:1}
+.pics .frame:nth-child(1){--r:-3deg}
+.pics .frame:nth-child(2){--r:2deg;margin-top:30px}
+.pics .frame:nth-child(3){--r:-1deg}
+.blank{border:2.5px dashed #b9b2a4;border-radius:10px;padding:14px 18px;color:var(--soft);font-size:17px;margin-top:10px}
+.blank b{font-weight:400;color:var(--ink)}
+
+/* bros */
+.kraft{background:var(--kraft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23k)'/%3E%3C/svg%3E")}
+.kraft .stamp{position:absolute;right:max(5vw,16px);top:clamp(40px,6vw,90px);border:3px solid rgba(80,40,10,.55);color:rgba(80,40,10,.6);font-family:"Gochi Hand",cursive;font-size:20px;line-height:1.1;padding:8px 12px;transform:rotate(7deg);text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:12px}
+.card{--r:-2deg}
+.card:nth-child(2){--r:1.6deg;margin-top:22px}
+.card:nth-child(3){--r:-1deg}
+.card .who{padding:12px 6px 18px}
+.card h3{margin-bottom:2px}
+.card .role{color:var(--soft);font-size:17px;margin:0 0 8px}
+.card .bio{border-top:2px dashed #d6d0c4;padding-top:10px;color:var(--ink);font-size:17px;line-height:1.45;margin:0 0 10px}
+.card .photo{aspect-ratio:1}
+.mail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px}
+.mail a{overflow-wrap:anywhere;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.copy{font:inherit;font-family:"Gochi Hand",cursive;font-size:17px;background:var(--tape);border:0;padding:6px 12px;min-height:36px;cursor:pointer;transform:rotate(-2deg);clip-path:polygon(0 5%,3% 50%,0 95%,100% 100%,97% 50%,100% 0)}
+.copy:hover{background:var(--tape2)}
+.copy:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* status */
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
+.route>svg{position:absolute;left:4%;right:4%;top:28px;width:92%;height:30px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;overflow:visible}
+.stop{position:relative;text-align:center;padding-top:0}
+.stop .mk{width:60px;height:60px;margin:0 auto 12px;display:block;background:var(--bg);border-radius:50%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;position:relative}
+.stop .mk .red{stroke:var(--red);stroke-width:4}
+.stop b{display:block;font-family:"Gochi Hand",cursive;font-weight:400;font-size:25px;line-height:1.1}
+.stop small{display:block;color:var(--soft);font-size:17px;margin-top:4px}
+.stop.now b{color:var(--red)}
+.stop.now .mk{animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-8deg) scale(1.08)}}
+.stop.next{opacity:.7}
+
+/* contact */
+.dark{background:var(--ink);color:#f6f3ea}
+.dark h2{color:var(--ink)}
+.dark .lede2{font-size:clamp(22px,2.4vw,27px);max-width:36ch}
+.mails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.mails .tape{color:var(--ink);padding:16px 20px 18px;transform:rotate(var(--r,-1deg))}
+.mails .tape:nth-child(2){--r:1.2deg}
+.mails .tape:nth-child(3){--r:-.6deg}
+.mails .who{font-family:"Gochi Hand",cursive;font-size:24px;display:block}
+/* instagram */
+.ig-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;margin-bottom:24px}
+.ig-top .tapehead{margin-bottom:0}
+.handle{display:inline-flex;align-items:center;gap:12px;font-family:"Gochi Hand",cursive;font-size:clamp(26px,3vw,34px);text-decoration:none;padding:8px 22px 10px;min-height:44px;transform:rotate(-1.5deg);transition:transform .2s}
+.handle:hover{transform:rotate(1deg) scale(1.04)}
+.handle svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(22px,3vw,40px);align-items:start}
+.ig-grid .frame{padding:12px;--r:-1.2deg}
+.ig-grid .frame:nth-child(2n){--r:1.4deg}
+.ig-grid .frame:hover{transform:rotate(var(--r))}
+.ig-grid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:none!important;box-shadow:none!important;border:0!important}
+.ig-empty{display:block;text-decoration:none;--r:-.8deg}
+.ig-empty .photo{aspect-ratio:auto;min-height:170px;font-family:"Gochi Hand",cursive;font-size:clamp(24px,3vw,32px);color:var(--ink);text-align:center;padding:20px}
+footer a{color:#f6f3ea}
+footer{background:var(--ink);color:#bdb7aa;padding:26px max(5vw,16px) 40px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:17px;border-top:2px dashed #3a3a3a}
+footer img{width:120px;transform:rotate(-2deg)}
+
+@media(max-width:900px){.two,.story{grid-template-columns:minmax(0,1fr)}.two .frame{max-width:360px;margin:0 auto}.kraft .stamp{display:none}}
+@media(max-width:720px){.cards,.mails{grid-template-columns:minmax(0,1fr)}.card{max-width:420px;width:100%;margin:0 auto!important}.route{grid-template-columns:minmax(0,1fr);gap:22px}.route>svg{display:none}.stop{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;text-align:left;align-items:center}.stop .mk{margin:0}.d2,.d3,.d4{display:none}.d1{top:4%;left:2%}}
+@media(max-width:600px){body{font-size:18px}.steps b{font-size:20px}.pics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pics .frame{padding:6px 6px 0}.pics .frame .cap{font-size:15px;padding:6px 2px 8px}nav{justify-content:center}.brand{width:110px}nav ul{font-size:19px;gap:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- shared additions ---------- */
+nav ul a[aria-current=page]::after{transform:scaleX(1) rotate(-2deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-family:"Gochi Hand",cursive;font-size:22px;color:var(--ink);text-decoration:none;border:0;cursor:pointer;padding:10px 24px 12px;min-height:48px;background:var(--tape);transform:rotate(-1.2deg);transition:transform .2s,background .2s;clip-path:polygon(0 4%,2% 30%,0 55%,1.6% 80%,0 100%,100% 97%,98.4% 70%,100% 45%,98% 20%,100% 0)}
+.btn:hover{background:var(--tape2);transform:rotate(1deg) scale(1.03)}
+.btn.ink{background:var(--ink);color:#f6f3ea}
+.btn.ink:hover{background:#333}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.small{font-size:16px;color:var(--soft)}
+.pagehead{padding-bottom:clamp(20px,3vw,40px)}
+.pagehead h1.tapehead{font-size:clamp(40px,6vw,64px);margin-bottom:22px}
+.pagehead .intro{font-size:clamp(20px,2.2vw,24px);max-width:46ch;line-height:1.4}
+.pagehead .wrap{position:relative}
+.pagehead .doodle{position:absolute;right:0;top:0;width:clamp(90px,12vw,170px)}
+
+/* compare: cream cheese vs labneh */
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 6px}
+.compare>div{padding:16px 18px 18px;background:#fff;border:2.5px solid var(--ink);border-radius:14px 10px 16px 9px;transform:rotate(-.8deg)}
+.compare>div.us{background:var(--tape);border-color:transparent;transform:rotate(1deg)}
+.compare h3{font-size:26px;margin-bottom:8px}
+.compare ul{list-style:none;margin:0;padding:0;font-size:17px}
+.compare li{padding:3px 0 3px 26px;position:relative}
+.compare li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:3px;background:var(--soft);border-radius:2px;rotate:-8deg}
+.compare .us li::before{width:13px;height:7px;background:none;border:solid var(--red);border-width:0 0 3px 3px;rotate:-45deg;top:7px}
+.compare .lbl{color:var(--soft)}
+
+/* flavors */
+.flavors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:10px}
+.flavor{text-align:center;position:relative}
+.flavor svg{width:100%;max-width:200px;margin:0 auto;display:block;overflow:visible}
+.flavor svg .ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.flavor h3{font-size:28px;margin:10px 0 4px}
+.flavor p{font-size:17px;margin:0 auto;max-width:26ch}
+.flavor .tag{display:inline-block;font-size:15px;padding:1px 10px 3px;margin-bottom:6px;color:var(--ink)}
+.flavor.retired svg{opacity:.45;filter:grayscale(.6)}
+.flavor.retired .stampr{position:absolute;top:28%;left:50%;translate:-50% 0;rotate:-14deg;border:3px solid var(--red);color:var(--red);font-family:"Gochi Hand",cursive;font-size:24px;padding:2px 12px;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.flavor:not(.retired):hover svg{animation:jig .5s ease-in-out}
+@keyframes jig{30%{transform:rotate(-5deg) translateY(-6px)}65%{transform:rotate(4deg)}}
+
+/* story */
+.story p{max-width:60ch}
+.story .kicker{font-family:"Gochi Hand",cursive;font-size:clamp(24px,2.6vw,30px);line-height:1.25;margin-bottom:14px}
+.story .last{font-family:"Gochi Hand",cursive;font-size:26px;color:var(--red);transform:rotate(-1deg);display:inline-block}
+
+/* forms */
+.formwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:start}
+form.lb{background:#fff;padding:clamp(20px,3vw,34px);box-shadow:0 2px 3px rgba(0,0,0,.1),0 18px 30px -16px rgba(0,0,0,.3);position:relative;transform:rotate(-.4deg)}
+form.lb::before{content:"";position:absolute;top:-16px;left:8%;width:120px;height:32px;rotate:-4deg;background:var(--tape);opacity:.94}
+form.lb::after{content:"";position:absolute;top:-14px;right:8%;width:110px;height:30px;rotate:5deg;background:var(--tape);opacity:.94}
+.field{margin-bottom:18px}
+.field label,.field legend{display:block;font-family:"Gochi Hand",cursive;font-size:22px;margin-bottom:4px;padding:0}
+.field .opt{font-family:"Patrick Hand",cursive;font-size:16px;color:var(--soft)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fdfcf8;border:2.5px solid var(--ink);border-radius:10px 6px 12px 7px;padding:10px 12px;min-height:48px}
+textarea{min-height:150px;resize:vertical;line-height:1.4}
+select{appearance:none;background:#fdfcf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2 Q10 11 18 2' fill='none' stroke='%23151515' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:44px}
+fieldset{border:0;margin:0;padding:0}
+.spoons{display:flex;gap:6px;flex-wrap:wrap}
+.spoons input{position:absolute;opacity:0;width:1px;height:1px}
+.spoons label{width:48px;height:48px;display:grid;place-items:center;cursor:pointer;border-radius:50%;font-family:"Gochi Hand",cursive;font-size:22px;border:2.5px dashed #b9b2a4;margin:0}
+.spoons input:checked+label{background:var(--ink);color:#fff;border-style:solid;border-color:var(--ink)}
+.spoons input:focus-visible+label{outline:3px solid var(--red);outline-offset:2px}
+.hp{position:absolute!important;left:-9999px!important}
+.status{margin-top:14px;font-size:18px;min-height:1.5em}
+.status.err{color:var(--red)}
+.sent{text-align:center;padding:30px 10px}
+.sent h2{font-size:clamp(34px,4vw,44px);margin-bottom:10px}
+.aside .tape{padding:18px 20px 20px;margin-bottom:22px;transform:rotate(1deg)}
+.aside .tape:nth-child(2){transform:rotate(-1.2deg)}
+.aside h3{font-size:26px;margin-bottom:6px}
+.aside ul{margin:0;padding-left:20px}
+
+/* recipes */
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:8px}
+.ideas .tape{padding:14px 18px 16px;font-size:18px;transform:rotate(var(--r,-.8deg))}
+.ideas .tape:nth-child(3n+2){--r:.9deg}
+.ideas .tape:nth-child(3n){--r:-.3deg}
+.ideas b{display:block;font-family:"Gochi Hand",cursive;font-weight:400;font-size:23px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 26px}
+.chip{font:inherit;font-family:"Gochi Hand",cursive;font-size:20px;background:transparent;border:2.5px solid var(--ink);border-radius:30px 24px 28px 22px;padding:6px 18px 8px;min-height:44px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(22px,3vw,40px);align-items:start}
+.recipe{background:#fff;padding:20px 22px 22px;box-shadow:0 2px 3px rgba(0,0,0,.1),0 16px 26px -14px rgba(0,0,0,.28);transform:rotate(var(--r,-.6deg));position:relative}
+.recipe:nth-child(2n){--r:.7deg}
+.recipe::before{content:"";position:absolute;top:-14px;left:50%;width:34%;height:28px;translate:-50% 0;rotate:-2deg;background:var(--tape);opacity:.93}
+.recipe h3{font-size:30px;margin:6px 0 6px}
+.recipe .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px;color:var(--soft);margin-bottom:10px}
+.recipe .fl{display:inline-block;padding:0 10px 2px;border-radius:12px;color:var(--ink);font-size:16px}
+.fl.original{background:#e9ecd4}.fl.honey{background:#f6e2a6}.fl.guava{background:#f8cdd5}.fl.any{background:var(--tape)}
+.recipe p{font-size:17px}
+.recipe h4{font-family:"Gochi Hand",cursive;font-weight:400;font-size:21px;margin:12px 0 4px}
+.recipe ul,.recipe ol{margin:0;padding-left:22px;font-size:17px}
+.recipe li{margin-bottom:3px}
+.recipe details summary{cursor:pointer;font-family:"Gochi Hand",cursive;font-size:21px;min-height:44px;display:flex;align-items:center;list-style:none}
+.recipe details summary::-webkit-details-marker{display:none}
+.recipe details summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;margin-right:10px;font-size:18px;line-height:1}
+.recipe details[open] summary::before{content:"−"}
+.empty{color:var(--soft);font-size:19px}
+
+/* find us */
+.shelf{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:800/340;min-height:240px;overflow:hidden}
+.shelf>svg{position:absolute;inset:0;width:100%;height:100%}
+.nowhere{font-family:"Gochi Hand",cursive;font-size:clamp(56px,9vw,110px);line-height:.95;margin:0 0 14px;transform:rotate(-2deg)}
+.nowhere span{color:var(--red)}
+
+/* games */
+.gtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.gtab{font:inherit;text-align:left;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:14px 10px 16px 9px;padding:12px 16px 14px;cursor:pointer;min-height:44px;transition:transform .15s}
+.gtab:hover{transform:translateY(-3px) rotate(-.6deg)}
+.gtab b{display:block;font-family:"Gochi Hand",cursive;font-weight:400;font-size:25px;line-height:1.1}
+.gtab span{font-size:16px;color:var(--soft)}
+.gtab[aria-selected=true]{background:var(--ink);color:#fff}
+.gtab[aria-selected=true] span{color:#cfc9bc}
+.gtab .done{float:right;font-size:15px;background:var(--tape);color:var(--ink);padding:0 8px 2px;margin-left:6px}
+.game{display:none}
+.game.on{display:block}
+.board{background:#fff;padding:clamp(16px,3vw,32px);box-shadow:0 2px 3px rgba(0,0,0,.1),0 18px 30px -16px rgba(0,0,0,.3)}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin-bottom:16px}
+.ghead h2{font-size:clamp(32px,4vw,42px)}
+.ghead p{margin:0;color:var(--soft);font-size:17px}
+.gmsg{min-height:1.6em;text-align:center;font-family:"Gochi Hand",cursive;font-size:24px;margin:10px 0}
+.gend{text-align:center;margin-top:14px}
+.gend .btn{margin:6px}
+.gend .next{font-size:17px;color:var(--soft);margin-top:8px}
+/* word */
+.wgrid{display:grid;gap:7px;width:min(340px,100%);margin:0 auto}
+.wrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.wrow.shake{animation:shake .35s}
+@keyframes shake{25%{translate:-7px 0}50%{translate:6px 0}75%{translate:-4px 0}}
+.tile{aspect-ratio:1;display:grid;place-items:center;font-family:"Gochi Hand",cursive;font-size:clamp(26px,6vw,34px);text-transform:uppercase;border:2.5px solid #cfc8b8;border-radius:8px 5px 9px 6px;background:#fff}
+.tile.f{border-color:var(--ink);animation:pop .12s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.tile.g,.tile.y,.tile.x{color:#fff;border-color:transparent;animation:flip .45s both;animation-delay:calc(var(--i)*90ms)}
+.tile.g{background:#5d7a24}.tile.y{background:#d39a12}.tile.x{background:#8f897d}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.kbd{display:grid;gap:7px;margin:18px auto 0;width:min(520px,100%)}
+.krow{display:flex;gap:5px;justify-content:center}
+.key{flex:1 1 0;min-width:0;max-width:46px;height:54px;font:inherit;font-family:"Gochi Hand",cursive;font-size:20px;text-transform:uppercase;border:0;border-radius:7px;background:#e6dfcf;color:var(--ink);cursor:pointer;padding:0}
+.key.wide{max-width:76px;flex-grow:1.6;font-size:16px}
+.key.g{background:#5d7a24;color:#fff}.key.y{background:#d39a12;color:#fff}.key.x{background:#8f897d;color:#fff}
+/* trivia */
+.qnum{font-size:17px;color:var(--soft)}
+.qtext{font-family:"Gochi Hand",cursive;font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:6px 0 18px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans{font:inherit;font-size:19px;text-align:left;background:#fdfcf8;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px 8px 14px 9px;padding:12px 16px;min-height:56px;cursor:pointer}
+.ans:hover:not(:disabled){background:var(--tape)}
+.ans:disabled{cursor:default}
+.ans.right{background:#5d7a24;border-color:#5d7a24;color:#fff}
+.ans.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.why{margin-top:16px;padding:12px 16px;font-size:18px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--ink)}
+.dots i.r{background:#5d7a24;border-color:#5d7a24}.dots i.w{background:var(--red);border-color:var(--red)}
+/* scramble */
+.scr{font-family:"Gochi Hand",cursive;font-size:clamp(40px,8vw,64px);letter-spacing:.14em;text-align:center;margin:8px 0 4px;text-transform:uppercase;overflow-wrap:anywhere}
+.scr span{display:inline-block;animation:wig 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
+@keyframes wig{50%{transform:translateY(-4px) rotate(4deg)}}
+.hintline{text-align:center;color:var(--soft);font-size:18px;min-height:1.5em}
+.sform{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.sform input{max-width:280px;text-transform:uppercase;text-align:center;font-family:"Gochi Hand",cursive;font-size:24px}
+.sbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:17px;color:var(--soft);margin-bottom:6px}
+/* chip fight */
+.arena{position:relative;width:100%;aspect-ratio:4/3;max-height:70vh;background:#fdfcf8;border:2.5px solid var(--ink);border-radius:14px 10px 16px 9px;overflow:hidden;touch-action:manipulation;user-select:none}
+.arena canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.arena .over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:color-mix(in srgb,#fdfcf8 86%,transparent);padding:20px}
+.arena .over[hidden]{display:none}
+.arena .over h3{font-size:clamp(30px,4vw,40px);margin-bottom:6px}
+.hud{display:flex;justify-content:space-between;gap:10px;font-family:"Gochi Hand",cursive;font-size:22px;margin-bottom:8px}
+.stats{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);flex-wrap:wrap;margin-top:18px;text-align:center}
+.stats div{font-size:15px;color:var(--soft)}
+.stats b{display:block;font-family:"Gochi Hand",cursive;font-weight:400;font-size:30px;color:var(--ink);line-height:1.1}
+
+@media(max-width:900px){.flavors{grid-template-columns:repeat(2,minmax(0,1fr))}.formwrap{grid-template-columns:minmax(0,1fr)}.gtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(3,minmax(0,1fr))}.route>svg{display:none}}
+@media(max-width:600px){.compare,.row2,.answers{grid-template-columns:minmax(0,1fr)}.pagehead .doodle{display:none}.gtab b{font-size:21px}.key{height:50px;font-size:18px}.key.wide{font-size:14px}}
+@media(max-width:720px){.route{grid-template-columns:minmax(0,1fr)}.flavors{gap:22px 14px}.flavor h3{font-size:24px}}
+.drawme.ink [pathLength]{animation:ink 1.3s ease-out both}
+@media(max-width:600px){nav{position:static}nav ul{gap:6px 14px;font-size:18px}}
