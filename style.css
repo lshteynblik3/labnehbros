@@ -375,3 +375,6 @@ fieldset{border:0;margin:0;padding:0}
 .card,.recipe,.ideas .tape,.mails .tape{--r:0deg!important}
 form.lb,.compare>div,.compare>div.us,.aside .tape,.aside .tape:nth-child(2){transform:none}
 .card:hover{transform:translateY(-4px)}
+.pics .frame:first-child .photo{aspect-ratio:5/6}
+.pics .frame:first-child img{object-position:50% 88%}
+.pics .frame:nth-child(2) img{object-position:50% 30%}
