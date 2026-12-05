@@ -101,7 +101,7 @@ svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
 .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);padding-top:16px}
 .pics .frame{padding:10px 10px 0}
-.pics .photo{aspect-ratio:1}
+.pics .photo{aspect-ratio:3/4}
 .pics .frame:nth-child(1){--r:-3deg}
 .pics .frame:nth-child(2){--r:2deg;margin-top:30px}
 .pics .frame:nth-child(3){--r:-1deg}
@@ -347,3 +347,9 @@ fieldset{border:0;margin:0;padding:0}
 @media(max-width:720px){.route{grid-template-columns:minmax(0,1fr)}.flavors{gap:22px 14px}.flavor h3{font-size:24px}}
 .drawme.ink [pathLength]{animation:ink 1.3s ease-out both}
 @media(max-width:600px){nav{position:static}nav ul{gap:6px 14px;font-size:18px}}
+.pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pics .frame:first-child{grid-column:1/-1}
+.pics .frame:first-child .photo{aspect-ratio:4/3}
+.pics .frame:first-child img{object-position:50% 38%}
+.pics .frame:nth-child(2){margin-top:0}
+@media(max-width:600px){.pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
