@@ -4,7 +4,7 @@
    COLOUR paper white, sharpie black, masking-tape beige, cardboard kraft band, sumac red for marker marks
    TYPE   Gochi Hand (marker print, like the logo) + Patrick Hand for text
    LAYOUT laptop: logo big across the top, line + status sticker under it; phone: logo full width, then text */
-:root{color-scheme:light;--bg:#fdfcf8;--ink:#151515;--soft:#5a5650;--tape:#ebe3d0;--tape2:#ddd2ba;--kraft:#c79d6b;--kraft2:#b88a57;--red:#c2272d;--oil:#c99a1c}
+:root{color-scheme:light;--bg:#fdfcf8;--ink:#151515;--soft:#5a5650;--tape:#ebe3d0;--tape2:#ddd2ba;--kraft:#c79d6b;--kraft2:#b88a57;--red:#c2272d;--acc:#4f7a1c;--oil:#c99a1c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip}
@@ -33,7 +33,7 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;ba
 .brand:hover{transform:rotate(2deg) scale(1.05)}
 nav ul{display:flex;gap:clamp(12px,2.4vw,30px);list-style:none;margin:0;padding:0;flex-wrap:wrap;font-family:"Gochi Hand",cursive;font-size:21px}
 nav ul a{text-decoration:none;position:relative;padding:8px 0;display:inline-block}
-nav ul a::after{content:"";position:absolute;left:-4%;right:-4%;bottom:6px;height:7px;background:var(--red);opacity:.85;border-radius:4px;transform:scaleX(0) rotate(-2deg);transform-origin:left;transition:transform .25s}
+nav ul a::after{content:"";position:absolute;left:-4%;right:-4%;bottom:6px;height:7px;background:var(--acc);opacity:.85;border-radius:4px;transform:scaleX(0) rotate(-2deg);transform-origin:left;transition:transform .25s}
 nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1) rotate(-2deg)}
 
 /* hero */
@@ -54,7 +54,7 @@ h1.logo{font-size:inherit;line-height:0}
 @keyframes peel{0%{transform:none}30%{transform:translate(4%,-30%) rotate(9deg)}55%{transform:translate(3%,-34%) rotate(7deg)}80%{transform:translateY(-4%) rotate(-2deg)}100%{transform:none}}
 @keyframes peek{0%,100%{translate:0 0}30%,60%{translate:0 -9%}}
 .pow{position:absolute;z-index:3;width:13%;pointer-events:none;opacity:0}
-.pow path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.pow path{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round}
 .pow.l{left:-4%;top:62%;transform:scaleX(-1)}
 .pow.r{right:-4%;top:62%}
 .logo .pow{animation:pow .5s ease-out 1.55s both}
@@ -63,10 +63,10 @@ h1.logo{font-size:inherit;line-height:0}
 .hint{font-size:16px;color:var(--soft);margin:4px auto 0;transform:rotate(-1deg)}
 .lede{font-family:"Gochi Hand",cursive;font-size:clamp(22px,2.6vw,28px);max-width:30ch;margin:22px auto 0;line-height:1.35}
 .sticker{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 22px 12px;font-family:"Gochi Hand",cursive;font-size:23px;transform:rotate(1.8deg)}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:ping 1.8s infinite}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .doodle{position:absolute;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.doodle .red{stroke:var(--red)}
+.doodle .red{stroke:var(--acc)}
 .doodle .oil{stroke:var(--oil)}
 .d1{left:4%;top:16%;width:clamp(70px,10vw,130px);transform:rotate(-14deg)}
 .d2{right:5%;top:12%;width:clamp(60px,8vw,110px);transform:rotate(12deg)}
@@ -79,7 +79,7 @@ svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
 /* marquee */
 .marq{overflow:hidden;transform:rotate(-1.4deg);margin:0 -2vw;padding:14px 0 16px;font-family:"Gochi Hand",cursive;font-size:clamp(22px,2.6vw,30px);white-space:nowrap;clip-path:none}
 .marq div{display:inline-flex;gap:28px;padding-right:28px;animation:roll 32s linear infinite}
-.marq span::after{content:"*";margin-left:28px;color:var(--red)}
+.marq span::after{content:"*";margin-left:28px;color:var(--acc)}
 @keyframes roll{to{transform:translateX(-100%)}}
 
 /* labneh section */
@@ -87,7 +87,7 @@ svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;text-align:center}
 .steps svg{width:100%;max-width:150px;margin:0 auto;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .steps .oil{stroke:var(--oil)}
-.steps .red{stroke:var(--red)}
+.steps .red{stroke:var(--acc)}
 .steps b{display:block;font-family:"Gochi Hand",cursive;font-weight:400;font-size:24px}
 .steps small{font-size:16px;color:var(--soft)}
 .frame{background:#fff;padding:14px 14px 0;box-shadow:0 2px 3px rgba(0,0,0,.1),0 14px 26px -12px rgba(0,0,0,.25);position:relative;transform:rotate(var(--r,2deg));transition:transform .3s}
@@ -121,20 +121,20 @@ svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
 .card .bio{border-top:2px dashed #d6d0c4;padding-top:10px;color:var(--ink);font-size:17px;line-height:1.45;margin:0 0 10px}
 .card .photo{aspect-ratio:1}
 .mail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px}
-.mail a{overflow-wrap:anywhere;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.mail a{overflow-wrap:anywhere;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
 .copy{font:inherit;font-family:"Gochi Hand",cursive;font-size:17px;background:var(--tape);border:0;padding:6px 12px;min-height:36px;cursor:pointer;transform:rotate(-2deg);clip-path:polygon(0 5%,3% 50%,0 95%,100% 100%,97% 50%,100% 0)}
 .copy:hover{background:var(--tape2)}
-.copy:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.copy:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 /* status */
 .route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
 .route>svg{position:absolute;left:4%;right:4%;top:28px;width:92%;height:30px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;overflow:visible}
 .stop{position:relative;text-align:center;padding-top:0}
 .stop .mk{width:60px;height:60px;margin:0 auto 12px;display:block;background:var(--bg);border-radius:50%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;position:relative}
-.stop .mk .red{stroke:var(--red);stroke-width:4}
+.stop .mk .red{stroke:var(--acc);stroke-width:4}
 .stop b{display:block;font-family:"Gochi Hand",cursive;font-weight:400;font-size:25px;line-height:1.1}
 .stop small{display:block;color:var(--soft);font-size:17px;margin-top:4px}
-.stop.now b{color:var(--red)}
+.stop.now b{color:var(--acc)}
 .stop.now .mk{animation:wob 1.6s ease-in-out infinite}
 @keyframes wob{50%{transform:rotate(-8deg) scale(1.08)}}
 .stop.next{opacity:.7}
@@ -177,7 +177,7 @@ nav ul a[aria-current=page]::after{transform:scaleX(1) rotate(-2deg)}
 .btn.ink{background:var(--ink);color:#f6f3ea}
 .btn.ink:hover{background:#333}
 .btn:disabled{opacity:.55;cursor:default;transform:none}
-.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .small{font-size:16px;color:var(--soft)}
 .pagehead{padding-bottom:clamp(20px,3vw,40px)}
 .pagehead h1.tapehead{font-size:clamp(40px,6vw,64px);margin-bottom:22px}
@@ -193,7 +193,7 @@ nav ul a[aria-current=page]::after{transform:scaleX(1) rotate(-2deg)}
 .compare ul{list-style:none;margin:0;padding:0;font-size:17px}
 .compare li{padding:3px 0 3px 26px;position:relative}
 .compare li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:3px;background:var(--soft);border-radius:2px;rotate:-8deg}
-.compare .us li::before{width:13px;height:7px;background:none;border:solid var(--red);border-width:0 0 3px 3px;rotate:-45deg;top:7px}
+.compare .us li::before{width:13px;height:7px;background:none;border:solid var(--acc);border-width:0 0 3px 3px;rotate:-45deg;top:7px}
 .compare .lbl{color:var(--soft)}
 
 /* flavors */
@@ -212,7 +212,7 @@ nav ul a[aria-current=page]::after{transform:scaleX(1) rotate(-2deg)}
 /* story */
 .story p{max-width:60ch}
 .story .kicker{font-family:"Gochi Hand",cursive;font-size:clamp(24px,2.6vw,30px);line-height:1.25;margin-bottom:14px}
-.story .last{font-family:"Gochi Hand",cursive;font-size:26px;color:var(--red);transform:rotate(-1deg);display:inline-block}
+.story .last{font-family:"Gochi Hand",cursive;font-size:26px;color:var(--acc);transform:rotate(-1deg);display:inline-block}
 
 /* forms */
 .formwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -231,7 +231,7 @@ fieldset{border:0;margin:0;padding:0}
 .spoons input{position:absolute;opacity:0;width:1px;height:1px}
 .spoons label{width:48px;height:48px;display:grid;place-items:center;cursor:pointer;border-radius:50%;font-family:"Gochi Hand",cursive;font-size:22px;border:2.5px dashed #b9b2a4;margin:0}
 .spoons input:checked+label{background:var(--ink);color:#fff;border-style:solid;border-color:var(--ink)}
-.spoons input:focus-visible+label{outline:3px solid var(--red);outline-offset:2px}
+.spoons input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
 .hp{position:absolute!important;left:-9999px!important}
 .status{margin-top:14px;font-size:18px;min-height:1.5em}
 .status.err{color:var(--red)}
@@ -273,7 +273,7 @@ fieldset{border:0;margin:0;padding:0}
 .shelf{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:800/340;min-height:240px;overflow:hidden}
 .shelf>svg{position:absolute;inset:0;width:100%;height:100%}
 .nowhere{font-family:"Gochi Hand",cursive;font-size:clamp(56px,9vw,110px);line-height:.95;margin:0 0 14px;transform:rotate(-2deg)}
-.nowhere span{color:var(--red)}
+.nowhere span{color:var(--acc)}
 
 /* games */
 .gtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}

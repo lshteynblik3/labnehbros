@@ -292,7 +292,7 @@ drawScramble();
 const chipFight = (() => {
   const cv = $("#c-canvas"), ctx = cv.getContext("2d"), arena = $("#arena");
   const over = $("#c-over"), playBtn = $("#c-play");
-  const INK = "#151515", RED = "#c2272d", CHIP = "#e8c983", OIL = "#c99a1c";
+  const INK = "#151515", RED = "#4f7a1c", CHIP = "#e8c983", OIL = "#c99a1c";
   const day = store.get("chips_" + TODAY, { best: 0, tries: 0 });
   let W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1;
   let state = "idle", hands = [], chips = [], score = 0, clock = 0, nextSpawn = 0, spawned = 0, r = null, last = 0, raf = 0;
