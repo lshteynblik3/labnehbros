@@ -442,3 +442,8 @@ form.lb,.compare>div,.compare>div.us,.aside .tape,.aside .tape:nth-child(2){tran
 .shelf .peektub{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
 .shelf.peek .peektub{animation:peek 2.6s cubic-bezier(.3,1.5,.4,1)}
 @keyframes peek{0%{opacity:0;transform:translateY(30px) scale(.3)}18%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(30px) scale(.3)}}
+.ideas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ideas .tape:hover .dunk{animation:dunk .9s ease-in-out}
+@keyframes dunk{40%{transform:translate(5px,7px) rotate(4deg)}70%{transform:translate(-1px,-2px)}}
+@media(max-width:900px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ideas{grid-template-columns:minmax(0,1fr)}}
