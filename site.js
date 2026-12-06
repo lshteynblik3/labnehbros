@@ -16,6 +16,23 @@ document.addEventListener("click", e => {
   catch (err) { done("select it"); }
 });
 
+// phone menu: one "menu" tape that opens the nav links
+const navEl = document.querySelector("nav");
+const navList = navEl && navEl.querySelector("ul");
+if (navList) {
+  navList.id = navList.id || "navlinks";
+  const tog = document.createElement("button");
+  tog.type = "button"; tog.className = "navtoggle tape";
+  tog.setAttribute("aria-controls", navList.id); tog.setAttribute("aria-expanded", "false");
+  tog.innerHTML = '<svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 2.5 Q11 1 20 2.8 M2 8 Q11 9.3 20 7.6 M2 13.6 Q11 12.4 20 14"/></svg>menu';
+  navEl.insertBefore(tog, navList);
+  const setOpen = on => { navEl.classList.toggle("open", on); tog.setAttribute("aria-expanded", String(on)); };
+  tog.addEventListener("click", () => setOpen(!navEl.classList.contains("open")));
+  navList.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("click", e => { if (!navEl.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && navEl.classList.contains("open")) { setOpen(false); tog.focus(); } });
+}
+
 // tape headings slap on, doodles draw themselves, as they scroll into view
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!reduce && "IntersectionObserver" in window) {

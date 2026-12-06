@@ -97,6 +97,9 @@ const NAMES={original:"Original",honey:"Honey Truffle",guava:"Guava",any:"Any fl
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const list=document.getElementById("recipe-list");
 const all=window.LB_RECIPES||[];
+// on phones the ingredients and steps start folded; on wider screens they are always open
+const wide=matchMedia("(min-width:601px)");
+wide.addEventListener("change",()=>{if(wide.matches)list.querySelectorAll("details.how").forEach(d=>d.open=true)});
 const render=f=>{
   const rs=all.filter(r=>f==="all"||r.flavor===f||r.flavor==="any");
   list.innerHTML=rs.length?rs.map(r=>`
@@ -105,10 +108,12 @@ const render=f=>{
       <h3>${esc(r.title)}</h3>
       <div class="meta"><span>${esc(r.time)}</span><span>serves ${esc(r.serves)}</span></div>
       ${r.intro?`<p>${esc(r.intro)}</p>`:""}
+      <details class="how"${wide.matches?" open":""}><summary>show the recipe</summary>
       <h4>You'll need</h4>
       <ul>${r.ingredients.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
       <h4>Make it</h4>
       <ol>${r.steps.map(i=>`<li>${esc(i)}</li>`).join("")}</ol>
+      </details>
     </article>`).join(""):`<p class="empty">No recipes for this flavor yet. Got one? <a href="feedback.html?type=recipe">Send it to us.</a></p>`;
 };
 document.querySelector(".chips").addEventListener("click",e=>{

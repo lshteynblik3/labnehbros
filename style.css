@@ -440,3 +440,23 @@ form.lb,.compare>div,.compare>div.us,.aside .tape,.aside .tape:nth-child(2){tran
 @keyframes dunk{40%{transform:translate(5px,7px) rotate(4deg)}70%{transform:translate(-1px,-2px)}}
 @media(max-width:900px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ideas{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- phones ---- */
+/* nav: one compact sticky row, the links tucked behind a "menu" tape */
+.navtoggle{display:none}
+@media(max-width:600px){
+  nav{position:sticky;flex-wrap:nowrap;justify-content:space-between;padding:8px 16px}
+  .brand{width:104px}
+  .navtoggle{display:inline-flex;align-items:center;gap:8px;font-family:"Gochi Hand",cursive;font-size:21px;line-height:1;color:var(--ink);border:0;padding:8px 14px 9px;min-height:44px;transform:rotate(1.5deg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .navtoggle svg{width:22px;height:16px;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;fill:none;transition:transform .25s}
+  nav.open .navtoggle svg{transform:rotate(90deg)}
+  nav ul{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--bg);flex-direction:column;gap:0;padding:4px 24px 16px;font-size:26px;box-shadow:0 14px 24px -12px rgba(0,0,0,.25)}
+  nav.open ul{display:flex;animation:navdrop .22s ease-out}
+  nav ul a{padding:9px 0}
+  nav ul a::after{bottom:8px}
+  .two .photo{aspect-ratio:1}
+  .wgrid{width:min(290px,100%)}
+}
+@keyframes navdrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* recipes: ingredients and steps fold away on phones so the page isn't a mile long */
+@media(min-width:601px){.recipe details.how>summary{display:none}}
