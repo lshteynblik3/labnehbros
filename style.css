@@ -444,7 +444,7 @@ form.lb,.compare>div,.compare>div.us,.aside .tape,.aside .tape:nth-child(2){tran
 /* ---- phones ---- */
 /* nav: one compact sticky row, the links tucked behind a "menu" tape */
 .navtoggle{display:none}
-@media(max-width:600px){
+@media(max-width:860px){
   nav{position:sticky;flex-wrap:nowrap;justify-content:space-between;padding:8px 16px}
   .brand{width:104px}
   .navtoggle{display:inline-flex;align-items:center;gap:8px;font-family:"Gochi Hand",cursive;font-size:21px;line-height:1;color:var(--ink);border:0;padding:8px 14px 9px;min-height:44px;transform:rotate(1.5deg);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -454,9 +454,41 @@ form.lb,.compare>div,.compare>div.us,.aside .tape,.aside .tape:nth-child(2){tran
   nav.open ul{display:flex;animation:navdrop .22s ease-out}
   nav ul a{padding:9px 0}
   nav ul a::after{bottom:8px}
+}
+@media(max-width:600px){
   .two .photo{aspect-ratio:1}
   .wgrid{width:min(290px,100%)}
 }
 @keyframes navdrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 /* recipes: ingredients and steps fold away on phones so the page isn't a mile long */
 @media(min-width:601px){.recipe details.how>summary{display:none}}
+
+/* Labneh 101 guide */
+.guide .prose{max-width:780px}
+.guide section{margin:0 0 clamp(44px,6vw,64px);scroll-margin-top:84px}
+.guide h2{margin-bottom:16px}
+.guide p,.guide li{max-width:none}
+.guide ul,.guide ol{padding-left:24px;margin:0 0 1em}
+.guide li{margin-bottom:8px}
+.guide .ticks{list-style:none;padding-left:0}
+.guide .ticks li{position:relative;padding-left:32px}
+.guide .ticks li::before{content:"";position:absolute;left:2px;top:.35em;width:16px;height:9px;border-left:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg)}
+.guide a:not(.btn){text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:14px 18px;margin:0 0 48px;border:2.5px dashed var(--ink);border-radius:14px 10px 16px 9px;font-size:18px}
+.toc b{font-family:"Gochi Hand",cursive;font-weight:400;font-size:22px;margin-right:4px}
+.tablewrap{overflow-x:auto;margin:6px 0 10px}
+table.vs{width:100%;border-collapse:collapse;font-size:18px;min-width:480px}
+table.vs th,table.vs td{text-align:left;padding:10px 12px;border-bottom:2px solid #e4ddcc;vertical-align:top}
+table.vs thead th{font-family:"Gochi Hand",cursive;font-weight:400;font-size:24px;border-bottom:3px solid var(--ink)}
+table.vs thead th:last-child,table.vs td:nth-child(3){background:color-mix(in srgb,var(--tape) 55%,transparent)}
+table.vs tbody th{font-weight:400;color:var(--soft);white-space:nowrap}
+.faq{border-bottom:2px solid #e4ddcc;padding:4px 0}
+.faq summary{cursor:pointer;font-family:"Gochi Hand",cursive;font-size:23px;min-height:48px;display:flex;align-items:center;gap:12px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;font-size:18px;line-height:1}
+.faq[open] summary::before{content:"−"}
+.faq p{margin:0 0 14px 38px}
+.recipe[hidden],.empty[hidden]{display:none}
+@media(max-width:600px){.toc{font-size:17px;gap:4px 14px}.faq summary{font-size:21px}.faq p{margin-left:0}}
+.guidehead .prose{max-width:780px}
+@media(max-width:600px){table.vs{min-width:0;font-size:16px}table.vs th,table.vs td{padding:8px 6px}table.vs tbody th{white-space:normal}table.vs thead th{font-size:20px}}

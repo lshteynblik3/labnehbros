@@ -1,5 +1,6 @@
 // Recipes shown on eat.html.
 // To add one, copy any block below, paste it into the list, and change the text.
+// Then run:  node build.js   (it writes the recipes into eat.html so Google and AI assistants can read them)
 // flavor must be one of: "original", "honey", "guava", "any"
 window.LB_RECIPES = [
   {
