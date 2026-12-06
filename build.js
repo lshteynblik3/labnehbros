@@ -38,7 +38,7 @@ const ld = {
     image: "https://labnehbros.com/images/honey-truffle.jpg",
     author: { "@type": "Organization", name: "Labneh Bros", url: "https://labnehbros.com/" },
     recipeCategory: "Snack",
-    keywords: `labneh, labneh recipe, cream cheese alternative, ${NAMES[r.flavor] || ""}`,
+    keywords: `labneh, labneh recipe, cream cheese alternative, cream cheese upgrade, sour cream alternative, ${NAMES[r.flavor] || ""}`,
     ...(mins(r.time) ? { totalTime: mins(r.time) } : {}),
     recipeYield: `Serves ${r.serves}`,
     recipeIngredient: r.ingredients,
