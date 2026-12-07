@@ -47,7 +47,33 @@ if (!reduce && "IntersectionObserver" in window) {
   document.querySelectorAll(".tapehead,.steps,.route,.drawme,.ideas").forEach(el => io.observe(el));
 }
 
-// forms: <form class="lb" data-subject="..."> sends every named field to FORM_TO
+// forms: <form class="lb" data-subject="..."> sends every named field to FORM_TO.
+// It tries each service in order and falls back to a pre-filled email if they're all down,
+// so no waitlist sign-up or message gets lost.
+//   Web3Forms (main): get a free access key at https://web3forms.com (enter lenny@labnehbros.com,
+//   the key is emailed to you) and paste it below.
+//   FormSubmit (backup): needs no key; the first message triggers a one-time activation email.
+const WEB3FORMS_KEY = "";
+const services = [];
+if (WEB3FORMS_KEY) services.push(async data => {
+  const r = await fetch("https://api.web3forms.com/submit", {
+    method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: data._subject, from_name: "labnehbros.com", ...strip(data) })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.success) throw new Error(j.message || "Web3Forms " + r.status);
+});
+services.push(async data => {
+  const r = await fetch("https://formsubmit.co/ajax/" + FORM_TO, {
+    method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ ...data, _template: "table", ...(data.email ? { _replyto: data.email } : {}) })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "FormSubmit " + r.status);
+});
+function strip(data) { const o = { ...data }; delete o._subject; return o; }
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timed out")), ms))]);
+
 for (const form of document.querySelectorAll("form.lb")) {
   const status = form.querySelector(".status");
   const btn = form.querySelector("button[type=submit]");
@@ -59,33 +85,29 @@ for (const form of document.querySelectorAll("form.lb")) {
     if (data._honey) return; // bots fill the hidden field
     delete data._honey;
     data._subject = form.dataset.subject || "Message from labnehbros.com";
-    data._template = "table";
-    if (data.email) data._replyto = data.email;
     btn.disabled = true;
     const label = btn.textContent;
     btn.textContent = "sending...";
     say("");
-    try {
-      const r = await fetch("https://formsubmit.co/ajax/" + FORM_TO, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(data)
-      });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && String(j.success) === "true") {
+    for (const send of services) {
+      try {
+        await withTimeout(send(data), 12000);
         const ok = form.dataset.thanks || "Thanks! We got it.";
         form.innerHTML = '<div class="sent"><h2></h2><p></p><button class="btn" type="button">send another</button></div>';
         form.querySelector("h2").textContent = ok;
         form.querySelector("p").textContent = "It went straight to " + FORM_TO + ".";
         form.querySelector("button").addEventListener("click", () => location.reload());
         return;
-      }
-      throw new Error(j.message || "Something went wrong.");
-    } catch (err) {
-      say("That didn't send (" + (err.message || "network error") + "). You can email " + FORM_TO + " directly.", true);
-      btn.disabled = false;
-      btn.textContent = label;
+      } catch (err) { /* try the next service */ }
     }
+    // every service is down: hand the visitor a ready-to-send email instead
+    const body = Object.entries(data).filter(([k, v]) => k[0] !== "_" && String(v).trim()).map(([k, v]) => k + ": " + v).join(String.fromCharCode(10));
+    const mail = "mailto:" + FORM_TO + "?subject=" + encodeURIComponent(data._subject) + "&body=" + encodeURIComponent(body);
+    status.classList.add("err");
+    status.innerHTML = 'Our sign-up form is having a moment. <a class="btn ink mailfb" href="">send it by email instead</a>';
+    status.querySelector("a").href = mail;
+    btn.disabled = false;
+    btn.textContent = label;
   });
 }
 

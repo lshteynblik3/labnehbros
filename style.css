@@ -1,6 +1,6 @@
 /* VOICE  occasion: a friendly, homemade food brand, loud but warm
    IDEA   a sketchbook page / kitchen corkboard: sharpie drawings, masking tape, taped polaroids, a cardboard shipping box
-   PICTURE the logo itself, animated in layers: the bros get "drawn" in, the tape gets laid down, the sharpie writes on it, click to peel it up
+   PICTURE the logo itself, animated in layers: the bros get drawn stroke by stroke, the tape gets laid down, the sharpie writes on it, click to peel it up
    COLOUR paper white, sharpie black, masking-tape beige, cardboard kraft band, sumac red for marker marks
    TYPE   Gochi Hand (marker print, like the logo) + Patrick Hand for text
    LAYOUT laptop: logo big across the top, line + status sticker under it; phone: logo full width, then text */
@@ -42,14 +42,21 @@ h1.logo{font-size:inherit;line-height:0}
 .logo{position:relative;width:min(860px,100%);margin:0 auto;aspect-ratio:1105/719;cursor:pointer;--mx:0;--my:0;-webkit-tap-highlight-color:transparent}
 /* layers, positioned from the original 2360x1640 artwork: bros drawing, blank tape, sharpie text */
 .logo .bros{position:absolute;left:4.887%;top:.834%;width:89.502%;transform:translate(calc(var(--mx)*10px),calc(var(--my)*6px))}
-.logo .bros img{width:100%;animation:draw 1.1s steps(14,end) .15s both,boil .5s steps(1,end) 1.6s infinite}
+.logo .bros .pen{display:block;width:100%;height:auto;--start:.15s;--end:2.45s;animation:boil .5s steps(1,end) 2.8s infinite}
 .logo .tp{position:absolute;left:.543%;top:57.58%;width:98.914%;transform:translate(calc(var(--mx)*-7px),calc(var(--my)*-3px));z-index:2}
 /* the strip = tape + writing; it's what gets laid down and peeled */
-.logo .strip{position:relative;transform-origin:0 50%;animation:tapein 1s cubic-bezier(.25,.6,.3,1) 1.15s backwards;transition:transform .35s ease}
+.logo .strip{position:relative;transform-origin:0 50%;animation:tapein .95s cubic-bezier(.25,.6,.3,1) 2.05s backwards;transition:transform .35s ease}
 .logo .strip .tape{width:100%}
 /* the sharpie writes "Labneh Bros" onto the tape once it's down */
-.logo .strip .ink{position:absolute;left:7.411%;top:16.722%;width:84.355%;animation:write 1.05s steps(20,end) 2.1s both,boil .5s steps(1,end) 3.3s infinite}
-@keyframes write{from{clip-path:inset(-15% 100% -15% 0)}to{clip-path:inset(-15% 0 -15% 0)}}
+.logo .strip .ink{position:absolute;left:7.411%;top:16.722%;width:84.355%}
+.logo .strip .ink .pen{display:block;width:100%;height:auto;--start:3s;--end:4.3s;animation:boil .5s steps(1,end) 4.6s infinite}
+/* pen drawing: every traced marker stroke is a thick line in an SVG mask; its dash runs along
+   the stroke, so the real artwork appears the way it was drawn (paths come from trace_logo.py) */
+.pen path{stroke-dasharray:1 1;animation:pen var(--t) cubic-bezier(.45,.05,.55,.95) calc(var(--start) + var(--d)) both}
+@keyframes pen{from{stroke-dashoffset:1;stroke-opacity:0}1%{stroke-opacity:1}to{stroke-dashoffset:0;stroke-opacity:1}}
+.pen .settle{animation:settle .35s ease var(--end) both}
+@keyframes settle{from{opacity:0}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes boil{0%{transform:none}25%{transform:translate(.6px,-.5px) rotate(.25deg)}50%{transform:translate(-.5px,.4px) rotate(-.2deg)}75%{transform:translate(.4px,.6px)}}
 @keyframes tapein{0%{transform:perspective(1600px) rotateY(-34deg) rotateZ(-9deg) translateY(-14%);opacity:0}30%{opacity:1}60%{transform:perspective(1600px) rotateY(-10deg) rotateZ(-2deg) translateY(-2%)}100%{transform:none}}
@@ -498,3 +505,7 @@ table.vs tbody th{font-weight:400;color:var(--soft);white-space:nowrap}
 @media(max-width:600px){.toc{font-size:17px;gap:4px 14px}.faq summary{font-size:21px}.faq p{margin-left:0}}
 .guidehead .prose{max-width:780px}
 @media(max-width:600px){table.vs{min-width:0;font-size:16px}table.vs th,table.vs td{padding:8px 6px}table.vs tbody th{white-space:normal}table.vs thead th{font-size:20px}}
+/* handwriting: each letter inks in left to right, one after another */
+.pen rect.w{transform-box:fill-box;transform-origin:0 50%;animation:wipe var(--t) cubic-bezier(.3,.1,.6,1) calc(var(--start) + var(--d)) both}
+@keyframes wipe{from{transform:scaleX(0)}}
+.status .mailfb{display:inline-flex;margin:10px 0 0;font-size:19px;padding:8px 18px 10px;min-height:44px}
