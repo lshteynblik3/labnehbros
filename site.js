@@ -77,9 +77,15 @@ const byFormSubmit = async data => {
   const j = await r.json().catch(() => ({}));
   if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "FormSubmit " + r.status);
 };
-const sendersFor = form => form.dataset.to === "email"
-  ? [WEB3FORMS_KEY && byWeb3Forms, byFormSubmit].filter(Boolean)
-  : [SHEET_URL && toSheet].filter(Boolean);
+// each destination is tried with its services in order; the form succeeds if ANY destination worked
+const routesFor = form => [
+  form.dataset.sheet && SHEET_URL ? [toSheet] : null,                                      // record it in the sheet
+  form.dataset.to === "email" ? [WEB3FORMS_KEY && byWeb3Forms, byFormSubmit].filter(Boolean) : null // and/or email it
+].filter(Boolean);
+const tryInOrder = async (senders, data) => {
+  for (const send of senders) { try { await withTimeout(send(data), 12000); return true; } catch (err) { /* next */ } }
+  throw new Error("all failed");
+};
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timed out")), ms))]);
 
 for (const form of document.querySelectorAll("form.lb")) {
@@ -99,16 +105,14 @@ for (const form of document.querySelectorAll("form.lb")) {
     const label = btn.textContent;
     btn.textContent = "sending...";
     say("");
-    for (const send of sendersFor(form)) {
-      try {
-        await withTimeout(send(data), 12000);
-        const ok = form.dataset.thanks || "Thanks! We got it.";
-        form.innerHTML = '<div class="sent"><h2></h2><p></p><button class="btn" type="button">send another</button></div>';
-        form.querySelector("h2").textContent = ok;
-        form.querySelector("p").textContent = form.dataset.to === "email" ? "It went straight to our inbox. We'll get back to you soon." : "We'll take it from here.";
-        form.querySelector("button").addEventListener("click", () => location.reload());
-        return;
-      } catch (err) { /* try the next service */ }
+    const results = await Promise.allSettled(routesFor(form).map(r => tryInOrder(r, data)));
+    if (results.some(r => r.status === "fulfilled")) {
+      const ok = form.dataset.thanks || "Thanks! We got it.";
+      form.innerHTML = '<div class="sent"><h2></h2><p></p><button class="btn" type="button">send another</button></div>';
+      form.querySelector("h2").textContent = ok;
+      form.querySelector("p").textContent = form.dataset.to === "email" ? "We'll get back to you soon." : "We'll take it from here.";
+      form.querySelector("button").addEventListener("click", () => location.reload());
+      return;
     }
     // every service is down: hand the visitor a ready-to-send email instead
     const body = Object.entries(data).filter(([k, v]) => k[0] !== "_" && String(v).trim()).map(([k, v]) => k + ": " + v).join(String.fromCharCode(10));
