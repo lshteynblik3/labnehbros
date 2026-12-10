@@ -1,7 +1,6 @@
 // Shared behaviour for every Labneh Bros page.
 {
-// Where every form on the site is delivered. FormSubmit forwards it as an email.
-// The first message ever sent triggers an activation email to this address: click the link in it once.
+// Only used if the Google Sheet can't be reached: the visitor gets a pre-filled email to this address instead.
 const FORM_TO = "lenny@labnehbros.com";
 
 const yr = document.getElementById("yr");
@@ -47,31 +46,40 @@ if (!reduce && "IntersectionObserver" in window) {
   document.querySelectorAll(".tapehead,.steps,.route,.drawme,.ideas").forEach(el => io.observe(el));
 }
 
-// forms: <form class="lb" data-subject="..."> sends every named field to FORM_TO.
-// It tries each service in order and falls back to a pre-filled email if they're all down,
-// so no waitlist sign-up or message gets lost.
-//   Web3Forms (main): get a free access key at https://web3forms.com (enter lenny@labnehbros.com,
-//   the key is emailed to you) and paste it below.
-//   FormSubmit (backup): needs no key; the first message triggers a one-time activation email.
+// forms:
+//   <form class="lb" data-sheet="Waitlist|Feedback"> saves a new row in the Labneh Bros Google Sheet
+//     (one tab per form). SHEET_URL is the Apps Script web app URL (see labneh-bros-src/forms-to-sheet.gs).
+//   <form class="lb" data-to="email"> (Contact) is emailed to FORM_TO: through Web3Forms if
+//     WEB3FORMS_KEY is set (free key at web3forms.com), with FormSubmit as the backup.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwLTR58EsIoixz8xzJuysXN2qzqlfezoFit6v6K2WuQS1vNBG1Uz9tGk8Bt68xxIyoR/exec";
 const WEB3FORMS_KEY = "";
-const services = [];
-if (WEB3FORMS_KEY) services.push(async data => {
+const toSheet = async data => {
+  // text/plain keeps this a "simple" request, so the browser doesn't need a CORS preflight
+  const r = await fetch(SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || "Sheet " + r.status);
+};
+const byWeb3Forms = async data => {
+  const { _subject, _form, ...rest } = data;
   const r = await fetch("https://api.web3forms.com/submit", {
     method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: data._subject, from_name: "labnehbros.com", ...strip(data) })
+    body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: _subject, from_name: "labnehbros.com", ...rest })
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.success) throw new Error(j.message || "Web3Forms " + r.status);
-});
-services.push(async data => {
+};
+const byFormSubmit = async data => {
+  const { _form, ...rest } = data;
   const r = await fetch("https://formsubmit.co/ajax/" + FORM_TO, {
     method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify({ ...data, _template: "table", ...(data.email ? { _replyto: data.email } : {}) })
+    body: JSON.stringify({ ...rest, _template: "table", ...(data.email ? { _replyto: data.email } : {}) })
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "FormSubmit " + r.status);
-});
-function strip(data) { const o = { ...data }; delete o._subject; return o; }
+};
+const sendersFor = form => form.dataset.to === "email"
+  ? [WEB3FORMS_KEY && byWeb3Forms, byFormSubmit].filter(Boolean)
+  : [SHEET_URL && toSheet].filter(Boolean);
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timed out")), ms))]);
 
 for (const form of document.querySelectorAll("form.lb")) {
@@ -84,18 +92,20 @@ for (const form of document.querySelectorAll("form.lb")) {
     const data = Object.fromEntries(new FormData(form).entries());
     if (data._honey) return; // bots fill the hidden field
     delete data._honey;
+    data._form = form.dataset.sheet || "Other";
     data._subject = form.dataset.subject || "Message from labnehbros.com";
+    data.page = location.pathname;
     btn.disabled = true;
     const label = btn.textContent;
     btn.textContent = "sending...";
     say("");
-    for (const send of services) {
+    for (const send of sendersFor(form)) {
       try {
         await withTimeout(send(data), 12000);
         const ok = form.dataset.thanks || "Thanks! We got it.";
         form.innerHTML = '<div class="sent"><h2></h2><p></p><button class="btn" type="button">send another</button></div>';
         form.querySelector("h2").textContent = ok;
-        form.querySelector("p").textContent = "It went straight to " + FORM_TO + ".";
+        form.querySelector("p").textContent = form.dataset.to === "email" ? "It went straight to our inbox. We'll get back to you soon." : "We'll take it from here.";
         form.querySelector("button").addEventListener("click", () => location.reload());
         return;
       } catch (err) { /* try the next service */ }
