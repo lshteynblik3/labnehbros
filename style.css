@@ -47,7 +47,7 @@ h1.logo{font-size:inherit;line-height:0}
 .logo .tp{position:absolute;left:.543%;top:57.58%;width:98.914%;transform:translate(calc(var(--mx)*-7px),calc(var(--my)*-3px));z-index:2}
 /* the strip = tape + writing; it's what gets laid down and peeled */
 .logo .strip{position:relative;transform-origin:0 50%;animation:tapein .95s cubic-bezier(.25,.6,.3,1) .6s backwards;transition:transform .35s ease}
-.logo .strip .tape{width:100%}
+.logo .strip .tapeimg{width:100%}
 /* the sharpie writes "Labneh Bros" onto the tape once it's down */
 .logo .strip .ink{position:absolute;left:7.411%;top:16.722%;width:84.355%}
 .logo .strip .ink .pen{display:block;width:100%;height:auto;--start:1.5s;--end:2.75s;animation:boil .5s steps(1,end) 3s infinite}
