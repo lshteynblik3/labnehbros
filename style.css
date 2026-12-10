@@ -510,3 +510,6 @@ table.vs tbody th{font-weight:400;color:var(--soft);white-space:nowrap}
 .pen rect.w{transform-box:fill-box;transform-origin:0 50%;animation:wipe var(--t) cubic-bezier(.3,.1,.6,1) calc(var(--start) + var(--d)) both}
 @keyframes wipe{from{transform:scaleX(0)}}
 .status .mailfb{display:inline-flex;margin:10px 0 0;font-size:19px;padding:8px 18px 10px;min-height:44px}
+/* no stray text cursor when clicking around the page (e.g. Chrome caret browsing); fields keep theirs */
+html{caret-color:transparent}
+input,textarea,select,[contenteditable]{caret-color:auto}
