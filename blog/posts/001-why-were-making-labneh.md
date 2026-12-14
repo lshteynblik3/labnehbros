@@ -1,6 +1,7 @@
 ---
 title: Why we're making labneh
 date: 2026-12-14
+draft: true
 author: Lenny Shteynblik
 image: images/first-batch.jpg
 excerpt: It started with a bag of chips at a school lunch table in Puerto Rico. Here's how Narima's labneh turned into Labneh Bros.

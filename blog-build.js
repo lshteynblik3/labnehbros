@@ -22,7 +22,7 @@ const fs = require("fs");
 const path = require("path");
 
 const SITE = "https://labnehbros.com";
-const SUBSTACK = ""; // your Substack's address, e.g. "https://labnehbros.substack.com"
+const SUBSTACK = "https://labnehbros.substack.com"; // your Substack's address, e.g. "https://labnehbros.substack.com"
 const SUBSTACK_URL = (process.env.SUBSTACK_URL || SUBSTACK).replace(/\/+$/, "");
 const BLOG = "Strained Thoughts";
 const BLURB = "Strained Thoughts is where we keep you in the loop on building Labneh Bros: the wins, the mess, founder life, and everything we're learning about labneh and gut health.";
@@ -248,7 +248,7 @@ const card = (p, base, featured) => `<article class="post-card${featured ? " fea
   <a href="${base}blog/${p.slug}.html" class="post-link">
     ${p.image ? `<div class="post-img"><img src="${imgUrl(p, base)}" alt="" loading="lazy"></div>` : ""}
     <div class="post-text">
-      <span class="post-num">${BLOG} #${p.n}</span>
+      <span class="post-num">${BLOG}</span>
       <h${featured ? 2 : 3}>${esc(p.title)}</h${featured ? 2 : 3}>
       <p class="post-meta">${fmtDate(p.date)} · ${esc(p.author)} · ${p.minutes} min read</p>
       <p class="post-excerpt">${esc(p.excerpt)}</p>
@@ -298,7 +298,7 @@ async function buildBlog(dir) {
     const body = `<article class="band blog-post">
   <div class="wrap prose">
     <p class="back"><a href="./">← ${BLOG}</a></p>
-    <p class="post-num">${BLOG} #${p.n}</p>
+    <p class="post-num">${BLOG}</p>
     <h1>${esc(p.title)}</h1>
     <p class="post-meta">${fmtDate(p.date)} · ${esc(p.author)} · ${p.minutes} min read <button class="copy share" type="button" data-copy="${url}">copy link</button></p>
     ${p.image && !p.noHero ? `<figure class="frame hero-img"><img src="${imgUrl(p, base)}" alt=""></figure>` : ""}
@@ -315,7 +315,7 @@ ${p.html(base)}
 </article>
 ${related.length ? `<section class="band paper"><div class="wrap"><h2 class="tapehead tape">Keep reading</h2><div class="post-list three">${related.map(q => card(q, base, false)).join("\n")}</div><p style="margin-top:24px"><a class="btn" href="./">all posts</a></p></div></section>` : ""}`;
     fs.writeFileSync(path.join(out, p.slug + ".html"), shell({
-      title: `${p.title} | ${BLOG} #${p.n} | Labneh Bros`, description: p.excerpt, canonical: url, type: "article", base,
+      title: `${p.title} | ${BLOG} | Labneh Bros`, description: p.excerpt, canonical: url, type: "article", base,
       image: p.image ? imgUrl(p, SITE + "/") : `${SITE}/og.png`,
       ld: { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, url, mainEntityOfPage: url,
         datePublished: p.date, dateModified: p.date, image: p.image ? imgUrl(p, SITE + "/") : `${SITE}/og.png`,
