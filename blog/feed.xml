@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
-  <title>Strained Thoughts by Labneh Bros</title>
+  <title>The Labneh Times by Labneh Bros</title>
   <link>https://labnehbros.com/blog/</link>
-  <description>Strained Thoughts is where we keep you in the loop on building Labneh Bros: the wins, the mess, founder life, and everything we&#39;re learning about labneh and gut health.</description>
+  <description>The Labneh Times is where we keep you in the loop on building Labneh Bros: the wins, the mess, founder life, and everything we&#39;re learning about labneh and gut health.</description>
   <atom:link href="https://labnehbros.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>Chronicle 1: We’re dropping out of Georgia Tech to start a dairy brand.</title>

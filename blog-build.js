@@ -1,4 +1,4 @@
-// Builds the "Strained Thoughts" blog from your Substack (set SUBSTACK below) plus any text files in blog/posts/*.md
+// Builds "The Labneh Times" blog from your Substack (set SUBSTACK below) plus any text files in blog/posts/*.md
 //   blog/index.html        the blog home (newest post featured, then the rest)
 //   blog/<slug>.html       one page per post
 //   blog/feed.xml          RSS feed
@@ -24,8 +24,8 @@ const path = require("path");
 const SITE = "https://labnehbros.com";
 const SUBSTACK = "https://labnehbros.substack.com"; // your Substack's address, e.g. "https://labnehbros.substack.com"
 const SUBSTACK_URL = (process.env.SUBSTACK_URL || SUBSTACK).replace(/\/+$/, "");
-const BLOG = "Strained Thoughts";
-const BLURB = "Strained Thoughts is where we keep you in the loop on building Labneh Bros: the wins, the mess, founder life, and everything we're learning about labneh and gut health.";
+const BLOG = "The Labneh Times";
+const BLURB = "The Labneh Times is where we keep you in the loop on building Labneh Bros: the wins, the mess, founder life, and everything we're learning about labneh and gut health.";
 
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = t => t.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -270,9 +270,11 @@ async function buildBlog(dir) {
 
   // index
   const [first, ...rest] = posts;
-  const indexBody = `<header class="band paper pagehead">
+  const indexBody = `<header class="band paper pagehead times-head">
   <div class="wrap">
-    <h1 class="tapehead tape">${BLOG}</h1>
+    <img class="times-logo" src="${base}images/times-tape.webp" alt="Labneh Bros" width="1083" height="700">
+    <h1>${BLOG}</h1>
+    <p class="times-rule"><span>Est. 2026</span><span>News from the Labneh Bros</span><span>Atlanta, GA</span></p>
     <p class="intro">${esc(BLURB)}</p>
   </div>
 </header>
@@ -284,7 +286,7 @@ async function buildBlog(dir) {
   </div>
 </main>`;
   fs.writeFileSync(path.join(out, "index.html"), shell({
-    title: `${BLOG}: the Labneh Bros blog`, description: BLURB, canonical: `${SITE}/blog/`, image: `${SITE}/og.png`, type: "website", base,
+    title: `${BLOG}: the Labneh Bros blog`, description: BLURB, canonical: `${SITE}/blog/`, image: `${SITE}/images/times-og.png`, type: "website", base,
     ld: { "@context": "https://schema.org", "@type": "Blog", "@id": `${SITE}/blog/#blog`, name: `${BLOG} by Labneh Bros`, description: BLURB, url: `${SITE}/blog/`, publisher: org,
       blogPost: posts.map(p => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE}/blog/${p.slug}.html`, datePublished: p.date })) },
     body: indexBody
@@ -316,9 +318,9 @@ ${p.html(base)}
 ${related.length ? `<section class="band paper"><div class="wrap"><h2 class="tapehead tape">Keep reading</h2><div class="post-list three">${related.map(q => card(q, base, false)).join("\n")}</div><p style="margin-top:24px"><a class="btn" href="./">all posts</a></p></div></section>` : ""}`;
     fs.writeFileSync(path.join(out, p.slug + ".html"), shell({
       title: `${p.title} | ${BLOG} | Labneh Bros`, description: p.excerpt, canonical: url, type: "article", base,
-      image: p.image ? imgUrl(p, SITE + "/") : `${SITE}/og.png`,
+      image: p.image ? imgUrl(p, SITE + "/") : `${SITE}/images/times-og.png`,
       ld: { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, url, mainEntityOfPage: url,
-        datePublished: p.date, dateModified: p.date, image: p.image ? imgUrl(p, SITE + "/") : `${SITE}/og.png`,
+        datePublished: p.date, dateModified: p.date, image: p.image ? imgUrl(p, SITE + "/") : `${SITE}/images/times-og.png`,
         author: { "@type": "Person", name: p.author }, publisher: org, isPartOf: { "@id": `${SITE}/blog/#blog` }, wordCount: p.words || plain(p.body).split(" ").length },
       body
     }));
