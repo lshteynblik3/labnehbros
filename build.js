@@ -1,6 +1,6 @@
 // Bakes the recipes from recipes.js into eat.html as plain HTML + Recipe structured data,
 // so Google and AI assistants (which often don't run JavaScript) can read them.
-// After editing recipes.js, run:   node build.js
+// After editing recipes.js or writing a blog post, run:   node build.js
 const fs = require("fs");
 const path = require("path");
 const dir = __dirname;
@@ -57,3 +57,6 @@ swap("<!-- recipes:start -->", "<!-- recipes:end -->", html + "\n    ");
 swap("<!-- recipes-ld:start -->", "<!-- recipes-ld:end -->", `\n<script type="application/ld+json">\n${JSON.stringify(ld, null, 1)}\n</script>\n`);
 fs.writeFileSync(file, page);
 console.log(`eat.html: baked ${recipes.length} recipes`);
+
+// the blog (blog/posts/*.md -> blog/*.html, feed and sitemap)
+require("./blog-build.js").buildBlog(dir);

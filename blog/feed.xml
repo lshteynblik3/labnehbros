@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Strained Thoughts by Labneh Bros</title>
+  <link>https://labnehbros.com/blog/</link>
+  <description>Strained Thoughts is where we keep you in the loop on building Labneh Bros: the wins, the mess, founder life, and everything we&#39;re learning about labneh and gut health.</description>
+  <atom:link href="https://labnehbros.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Why we&#39;re making labneh</title>
+    <link>https://labnehbros.com/blog/why-were-making-labneh.html</link>
+    <guid>https://labnehbros.com/blog/why-were-making-labneh.html</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+    <description>It started with a bag of chips at a school lunch table in Puerto Rico. Here&#39;s how Narima&#39;s labneh turned into Labneh Bros.</description>
+  </item>
+</channel>
+</rss>

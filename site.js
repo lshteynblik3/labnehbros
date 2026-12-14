@@ -10,7 +10,8 @@ if (yr) yr.textContent = new Date().getFullYear();
 document.addEventListener("click", e => {
   const btn = e.target.closest(".copy");
   if (!btn) return;
-  const done = t => { btn.textContent = t; setTimeout(() => btn.textContent = "copy", 1400); };
+  const orig = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  const done = t => { btn.textContent = t; setTimeout(() => btn.textContent = orig, 1400); };
   try { navigator.clipboard.writeText(btn.dataset.copy).then(() => done("copied!"), () => done("select it")); }
   catch (err) { done("select it"); }
 });
