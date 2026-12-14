@@ -1,0 +1,28 @@
+# Every hour: pull new Substack posts into labnehbros.com/blog/ and publish them.
+# Run it right away from GitHub: Actions tab > "Sync Substack posts" > Run workflow.
+name: Sync Substack posts
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: substack-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.js
+      - name: Publish if anything changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "No new posts."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync Substack posts"
+          git push

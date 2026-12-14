@@ -78,9 +78,14 @@ const byFormSubmit = async data => {
   const j = await r.json().catch(() => ({}));
   if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "FormSubmit " + r.status);
 };
+// Substack's own no-JavaScript sign-up endpoint; the reply is hidden from us (no-cors), Substack emails them to confirm
+const toSubstack = form => async data => {
+  await fetch(form.dataset.substack + "/api/v1/free?nojs=true", { method: "POST", mode: "no-cors", body: new URLSearchParams({ email: data.email, first_url: location.href }) });
+};
 // each destination is tried with its services in order; the form succeeds if ANY destination worked
 const routesFor = form => [
   form.dataset.sheet && SHEET_URL ? [toSheet] : null,                                      // record it in the sheet
+  form.dataset.substack ? [toSubstack(form)] : null,                                       // subscribe them on Substack
   form.dataset.to === "email" ? [WEB3FORMS_KEY && byWeb3Forms, byFormSubmit].filter(Boolean) : null // and/or email it
 ].filter(Boolean);
 const tryInOrder = async (senders, data) => {
@@ -111,7 +116,7 @@ for (const form of document.querySelectorAll("form.lb")) {
       const ok = form.dataset.thanks || "Thanks! We got it.";
       form.innerHTML = '<div class="sent"><h2></h2><p></p><button class="btn" type="button">send another</button></div>';
       form.querySelector("h2").textContent = ok;
-      form.querySelector("p").textContent = form.dataset.to === "email" ? "We'll get back to you soon." : "We'll take it from here.";
+      form.querySelector("p").textContent = form.dataset.sent || (form.dataset.to === "email" ? "We'll get back to you soon." : "We'll take it from here.");
       form.querySelector("button").addEventListener("click", () => location.reload());
       return;
     }

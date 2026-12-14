@@ -1,9 +1,12 @@
-// Builds the "Strained Thoughts" blog from the text files in blog/posts/*.md
+// Builds the "Strained Thoughts" blog from your Substack (set SUBSTACK below) plus any text files in blog/posts/*.md
 //   blog/index.html        the blog home (newest post featured, then the rest)
 //   blog/<slug>.html       one page per post
 //   blog/feed.xml          RSS feed
 //   sitemap.xml            every page + every post
 // Run with:  node build.js   (it builds the recipes and the blog)
+// A GitHub Action (.github/workflows/substack-sync.yml) runs this every hour, so a new Substack post
+// shows up on labnehbros.com/blog/ by itself. Posts are saved in blog/substack-posts.json, so old ones
+// stay on the site even after they drop out of Substack's feed.
 //
 // A post file looks like this (files starting with _ are ignored, e.g. _template.md):
 // ---
@@ -19,6 +22,8 @@ const fs = require("fs");
 const path = require("path");
 
 const SITE = "https://labnehbros.com";
+const SUBSTACK = ""; // your Substack's address, e.g. "https://labnehbros.substack.com"
+const SUBSTACK_URL = (process.env.SUBSTACK_URL || SUBSTACK).replace(/\/+$/, "");
 const BLOG = "Strained Thoughts";
 const BLURB = "Strained Thoughts is where we keep you in the loop on building Labneh Bros: the wins, the mess, founder life, and everything we're learning about labneh and gut health.";
 
@@ -80,13 +85,88 @@ function readPosts(dir) {
       file: f, title: meta.title, date: meta.date, author: meta.author || "The Labneh Bros",
       image: meta.image || "", slug: meta.slug || slugify(meta.title), body,
       excerpt: meta.excerpt || (plain(body).slice(0, 180).replace(/\s\S*$/, "") + "..."),
-      minutes: Math.max(1, Math.round(words / 230))
+      minutes: Math.max(1, Math.round(words / 230)),
+      html: base => markdown(body, base)
     };
   }).filter(Boolean);
-  posts.sort((a, b) => a.date.localeCompare(b.date) || a.file.localeCompare(b.file));
-  posts.forEach((p, i) => { p.n = i + 1; });
-  return posts.reverse(); // newest first
+  return posts;
 }
+
+// ---------- Substack ----------
+const decode = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&");
+const tag = (xml, name) => {
+  const m = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`).exec(xml);
+  if (!m) return "";
+  const v = m[1].trim(), cdata = /^<!\[CDATA\[([\s\S]*)\]\]>$/.exec(v);
+  return cdata ? cdata[1] : decode(v);
+};
+// replace every <div ...> block (with everything nested inside it) whose opening tag matches `start`
+function divBlocks(html, start, fn) {
+  let out = "", i = 0, m;
+  const re = new RegExp(start.source, "g");
+  while ((m = re.exec(html))) {
+    const t = /<(\/?)div\b[^>]*>/g;
+    t.lastIndex = m.index;
+    let depth = 0, e;
+    while ((e = t.exec(html))) { depth += e[1] ? -1 : 1; if (!depth) break; }
+    const end = e ? t.lastIndex : html.length;
+    out += html.slice(i, m.index) + fn(html.slice(m.index, end));
+    i = re.lastIndex = end;
+  }
+  return out + html.slice(i);
+}
+// Substack's post HTML -> the site's look (taped photo frames, no Substack buttons or widgets)
+function cleanSubstack(html) {
+  html = html.replace(/<script[\s\S]*?<\/script>/gi, "");
+  html = divBlocks(html, /<div class="subscription-widget-wrap[^"]*"/, () => "");
+  html = divBlocks(html, /<div class="captioned-image-container[^"]*"/, b => {
+    const img = /<img[^>]*?\ssrc="([^"]+)"[^>]*>/.exec(b);
+    if (!img) return "";
+    const alt = (/\salt="([^"]*)"/.exec(img[0]) || [])[1] || "";
+    const cap = (/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/.exec(b) || [])[1] || "";
+    return `<figure class="frame"><img src="${img[1]}" alt="${alt}" loading="lazy">${cap ? `<figcaption class="cap">${cap}</figcaption>` : ""}</figure>`;
+  });
+  html = html.replace(/<p class="button-wrapper"[\s\S]*?<\/p>/g, "");
+  html = html.replace(/\s(?:data-attrs|data-component-name|srcset|sizes)="[^"]*"/g, "");
+  html = html.replace(/<a ([^>]*href="https?:\/\/(?!labnehbros\.com)[^"]*"[^>]*)>/g, (m, a) => /target=/.test(a) ? m : `<a ${a} target="_blank" rel="noopener">`);
+  return html.trim();
+}
+
+async function readSubstack(out) {
+  if (!SUBSTACK_URL) return [];
+  const cacheFile = path.join(out, "substack-posts.json");
+  let saved = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, "utf8")) : [];
+  try {
+    const r = await fetch(SUBSTACK_URL + "/feed", { headers: { "User-Agent": "Mozilla/5.0 (compatible; site-build)" }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const items = (await r.text()).split("<item>").slice(1).map(it => it.split("</item>")[0]).map(it => ({
+      title: tag(it, "title"), link: tag(it, "link"), author: tag(it, "dc:creator"), excerpt: tag(it, "description"),
+      date: new Date(tag(it, "pubDate")).toLocaleDateString("en-CA", { timeZone: "America/New_York" }),
+      image: decode((/<enclosure[^>]*\surl="([^"]+)"/.exec(it) || [])[1] || ""), html: tag(it, "content:encoded")
+    })).filter(p => p.title && p.link);
+    // keep older posts that have scrolled out of the feed; drop ones deleted on Substack
+    const oldest = items.reduce((a, p) => p.date < a ? p.date : a, "9999");
+    saved = items.concat(saved.filter(s => !items.some(p => p.link === s.link) && s.date < oldest))
+      .sort((a, b) => b.date.localeCompare(a.date) || a.link.localeCompare(b.link));
+    fs.writeFileSync(cacheFile, JSON.stringify(saved, null, 1) + "\n");
+    console.log(`substack: ${items.length} post${items.length === 1 ? "" : "s"} in the feed`);
+  } catch (err) {
+    console.warn(`substack: couldn't load ${SUBSTACK_URL}/feed (${err.message}); using the saved copy`);
+  }
+  return saved.map(s => {
+    const body = cleanSubstack(s.html);
+    const text = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    return {
+      file: s.link, title: s.title, date: s.date, author: s.author || "The Labneh Bros", image: s.image,
+      slug: (/\/p\/([^/?#]+)/.exec(s.link) || [])[1] || slugify(s.title), substack: s.link,
+      excerpt: s.excerpt || text.slice(0, 180).replace(/\s\S*$/, "") + "...",
+      minutes: Math.max(1, Math.round(text.split(" ").length / 230)), words: text.split(" ").length,
+      noHero: true, // like Substack: the cover photo is for previews; the post shows its own photos
+      html: () => body
+    };
+  });
+}
+const imgUrl = (p, base) => /^https?:/.test(p.image) ? p.image : base + p.image;
 
 // ---------- page shell (copies the site's nav/footer, pointed one folder up) ----------
 function shell({ title, description, canonical, image, type, ld, body, base }) {
@@ -146,26 +226,27 @@ ${body}
 `;
 }
 
-// full post HTML with absolute URLs, for the RSS feed and the email newsletter
-const emailHtml = p => markdown(p.body, SITE + "/")
+// full post HTML with absolute URLs, for the RSS feed
+const emailHtml = p => p.html(SITE + "/")
   .replace(/href="(?!https?:|mailto:|#)([^"]*)"/g, `href="${SITE}/blog/$1"`)
   .replace(/]]>/g, "]]]]><![CDATA[>");
 
 const subscribe = base => `<section class="subscribe tape">
   <h2>Get new posts by email</h2>
   <p>Every new post lands in your inbox, plus a heads-up the moment we hit shelves. No spam, unsubscribe anytime.</p>
-  <form class="lb subform" data-sheet="Subscribers" data-subject="Blog subscriber" data-thanks="You're subscribed! Check your inbox." novalidate>
+  <form class="lb subform" data-sheet="Subscribers"${SUBSTACK_URL ? ` data-substack="${SUBSTACK_URL}"` : ""} data-subject="Blog subscriber" data-thanks="You're subscribed!" data-sent="${SUBSTACK_URL ? "Check your inbox for an email from Substack." : "We'll take it from here."}" novalidate>
     <div class="field"><label for="s-email" class="sr-only">Email</label><input type="email" id="s-email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
     <input type="hidden" name="source" value="blog">
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn ink" type="submit">subscribe</button>
     <p class="status" role="status" aria-live="polite"></p>
   </form>
+  ${SUBSTACK_URL ? `<p class="alt">Or <a href="${SUBSTACK_URL}/subscribe" target="_blank" rel="noopener">subscribe directly on Substack</a>.</p>` : ""}
 </section>`;
 
 const card = (p, base, featured) => `<article class="post-card${featured ? " featured" : ""}">
   <a href="${base}blog/${p.slug}.html" class="post-link">
-    ${p.image ? `<div class="post-img"><img src="${base}${p.image}" alt="" loading="lazy"></div>` : ""}
+    ${p.image ? `<div class="post-img"><img src="${imgUrl(p, base)}" alt="" loading="lazy"></div>` : ""}
     <div class="post-text">
       <span class="post-num">${BLOG} #${p.n}</span>
       <h${featured ? 2 : 3}>${esc(p.title)}</h${featured ? 2 : 3}>
@@ -175,9 +256,12 @@ const card = (p, base, featured) => `<article class="post-card${featured ? " fea
   </a>
 </article>`;
 
-function buildBlog(dir) {
-  const posts = readPosts(path.join(dir, "blog", "posts"));
+async function buildBlog(dir) {
   const out = path.join(dir, "blog");
+  const posts = readPosts(path.join(out, "posts")).concat(await readSubstack(out));
+  posts.sort((a, b) => a.date.localeCompare(b.date) || a.file.localeCompare(b.file));
+  posts.forEach((p, i) => { p.n = i + 1; });
+  posts.reverse(); // newest first
   // remove pages of posts that were deleted or renamed
   for (const f of fs.readdirSync(out)) if (f.endsWith(".html") && f !== "index.html" && !posts.some(p => p.slug + ".html" === f)) fs.unlinkSync(path.join(out, f));
 
@@ -217,10 +301,11 @@ function buildBlog(dir) {
     <p class="post-num">${BLOG} #${p.n}</p>
     <h1>${esc(p.title)}</h1>
     <p class="post-meta">${fmtDate(p.date)} · ${esc(p.author)} · ${p.minutes} min read <button class="copy share" type="button" data-copy="${url}">copy link</button></p>
-    ${p.image ? `<figure class="frame hero-img"><img src="${base}${p.image}" alt=""></figure>` : ""}
+    ${p.image && !p.noHero ? `<figure class="frame hero-img"><img src="${imgUrl(p, base)}" alt=""></figure>` : ""}
     <div class="post-body">
-${markdown(p.body, base)}
+${p.html(base)}
     </div>
+    ${p.substack ? `<p class="on-substack">This post is also on <a href="${p.substack}" target="_blank" rel="noopener">our Substack</a>, where you can like it and leave a comment.</p>` : ""}
     <nav class="post-nav" aria-label="More posts">
       ${older ? `<a href="${older.slug}.html">← ${esc(older.title)}</a>` : "<span></span>"}
       ${newer ? `<a href="${newer.slug}.html">${esc(newer.title)} →</a>` : "<span></span>"}
@@ -231,10 +316,10 @@ ${markdown(p.body, base)}
 ${related.length ? `<section class="band paper"><div class="wrap"><h2 class="tapehead tape">Keep reading</h2><div class="post-list three">${related.map(q => card(q, base, false)).join("\n")}</div><p style="margin-top:24px"><a class="btn" href="./">all posts</a></p></div></section>` : ""}`;
     fs.writeFileSync(path.join(out, p.slug + ".html"), shell({
       title: `${p.title} | ${BLOG} #${p.n} | Labneh Bros`, description: p.excerpt, canonical: url, type: "article", base,
-      image: p.image ? `${SITE}/${p.image}` : `${SITE}/og.png`,
+      image: p.image ? imgUrl(p, SITE + "/") : `${SITE}/og.png`,
       ld: { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, url, mainEntityOfPage: url,
-        datePublished: p.date, dateModified: p.date, image: p.image ? `${SITE}/${p.image}` : `${SITE}/og.png`,
-        author: { "@type": "Person", name: p.author }, publisher: org, isPartOf: { "@id": `${SITE}/blog/#blog` }, wordCount: plain(p.body).split(" ").length },
+        datePublished: p.date, dateModified: p.date, image: p.image ? imgUrl(p, SITE + "/") : `${SITE}/og.png`,
+        author: { "@type": "Person", name: p.author }, publisher: org, isPartOf: { "@id": `${SITE}/blog/#blog` }, wordCount: p.words || plain(p.body).split(" ").length },
       body
     }));
   });
@@ -253,8 +338,8 @@ ${posts.map(p => `  <item>
     <guid>${SITE}/blog/${p.slug}.html</guid>
     <pubDate>${new Date(p.date + "T12:00:00Z").toUTCString()}</pubDate>
     <description>${esc(p.excerpt)}</description>
-    <dc:creator>${esc(p.author)}</dc:creator>${p.image && fs.existsSync(path.join(dir, p.image)) ? `
-    <enclosure url="${SITE}/${p.image}" length="${fs.statSync(path.join(dir, p.image)).size}" type="image/${/\.png$/i.test(p.image) ? "png" : /\.webp$/i.test(p.image) ? "webp" : "jpeg"}"/>` : ""}
+    <dc:creator>${esc(p.author)}</dc:creator>${p.image ? `
+    <enclosure url="${esc(imgUrl(p, SITE + "/"))}" length="${!p.substack && fs.existsSync(path.join(dir, p.image)) ? fs.statSync(path.join(dir, p.image)).size : 0}" type="image/${/\.png/i.test(p.image) ? "png" : /\.webp/i.test(p.image) ? "webp" : "jpeg"}"/>` : ""}
     <content:encoded><![CDATA[${emailHtml(p)}]]></content:encoded>
   </item>`).join("\n")}
 </channel>
@@ -264,11 +349,11 @@ ${posts.map(p => `  <item>
 
   // sitemap
   const pages = ["", "what-is-labneh.html", "eat.html", "blog/", "find.html", "contact.html", "games.html", "feedback.html"];
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = pages.map(p => [`${SITE}/${p}`, today]).concat(posts.map(p => [`${SITE}/blog/${p.slug}.html`, p.date]));
+  // lastmod only where we know it, so the hourly sync doesn't rewrite this file for nothing
+  const urls = pages.map(p => [`${SITE}/${p}`, p === "blog/" && posts.length ? posts[0].date : ""]).concat(posts.map(p => [`${SITE}/blog/${p.slug}.html`, p.date]));
   fs.writeFileSync(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, d]) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${d}</lastmod>\n  </url>`).join("\n")}
+${urls.map(([u, d]) => `  <url>\n    <loc>${u}</loc>${d ? `\n    <lastmod>${d}</lastmod>` : ""}\n  </url>`).join("\n")}
 </urlset>
 `);
   console.log(`blog: built ${posts.length} post${posts.length === 1 ? "" : "s"}, feed and sitemap`);

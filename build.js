@@ -58,5 +58,5 @@ swap("<!-- recipes-ld:start -->", "<!-- recipes-ld:end -->", `\n<script type="ap
 fs.writeFileSync(file, page);
 console.log(`eat.html: baked ${recipes.length} recipes`);
 
-// the blog (blog/posts/*.md -> blog/*.html, feed and sitemap)
-require("./blog-build.js").buildBlog(dir);
+// the blog (Substack posts + blog/posts/*.md -> blog/*.html, feed and sitemap)
+require("./blog-build.js").buildBlog(dir).catch(err => { console.error(err); process.exit(1); });

@@ -566,3 +566,8 @@ input,textarea,select,[contenteditable]{caret-color:auto}
 form.lb.subform{background:none;padding:0;box-shadow:none;transform:none}
 form.lb.subform::before,form.lb.subform::after{display:none}
 .subform .sent{text-align:left}
+.subscribe .alt{margin:12px 0 0;font-size:.95em}
+.on-substack{margin:28px 0 0;padding:12px 16px;background:var(--tape);font-size:.95em}
+.post-body img,.post-body iframe,.post-body video{max-width:100%;height:auto}
+.post-body iframe{width:100%;aspect-ratio:16/9;border:0}
+.post-body figure.frame{margin:30px auto;max-width:640px;--r:-.6deg}
