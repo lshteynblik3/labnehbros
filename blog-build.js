@@ -146,10 +146,15 @@ ${body}
 `;
 }
 
+// full post HTML with absolute URLs, for the RSS feed and the email newsletter
+const emailHtml = p => markdown(p.body, SITE + "/")
+  .replace(/href="(?!https?:|mailto:|#)([^"]*)"/g, `href="${SITE}/blog/$1"`)
+  .replace(/]]>/g, "]]]]><![CDATA[>");
+
 const subscribe = base => `<section class="subscribe tape">
-  <h2>Get new posts</h2>
-  <p>One email when we post something new, and the moment we hit shelves. No spam.</p>
-  <form class="lb subform" data-sheet="Waitlist" data-subject="Blog subscriber" data-thanks="You're in!" novalidate>
+  <h2>Get new posts by email</h2>
+  <p>Every new post lands in your inbox, plus a heads-up the moment we hit shelves. No spam, unsubscribe anytime.</p>
+  <form class="lb subform" data-sheet="Subscribers" data-subject="Blog subscriber" data-thanks="You're subscribed! Check your inbox." novalidate>
     <div class="field"><label for="s-email" class="sr-only">Email</label><input type="email" id="s-email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
     <input type="hidden" name="source" value="blog">
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -236,7 +241,7 @@ ${related.length ? `<section class="band paper"><div class="wrap"><h2 class="tap
 
   // RSS
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>${BLOG} by Labneh Bros</title>
   <link>${SITE}/blog/</link>
@@ -248,6 +253,9 @@ ${posts.map(p => `  <item>
     <guid>${SITE}/blog/${p.slug}.html</guid>
     <pubDate>${new Date(p.date + "T12:00:00Z").toUTCString()}</pubDate>
     <description>${esc(p.excerpt)}</description>
+    <dc:creator>${esc(p.author)}</dc:creator>${p.image && fs.existsSync(path.join(dir, p.image)) ? `
+    <enclosure url="${SITE}/${p.image}" length="${fs.statSync(path.join(dir, p.image)).size}" type="image/${/\.png$/i.test(p.image) ? "png" : /\.webp$/i.test(p.image) ? "webp" : "jpeg"}"/>` : ""}
+    <content:encoded><![CDATA[${emailHtml(p)}]]></content:encoded>
   </item>`).join("\n")}
 </channel>
 </rss>
