@@ -101,6 +101,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* keep the waitlist button on the first screen: the logo shrinks on short windows */
+.hero{padding-top:clamp(20px,3vw,32px)}
+.hero .logo{width:min(860px,100%,max(300px,calc((100svh - 460px)*1.537)))}
+.getlist{margin-top:26px;font-size:clamp(28px,3.4vw,36px);padding:14px 40px 17px}
+.getlist-note{display:flex;align-items:center;justify-content:center;gap:10px;max-width:none;margin:14px 0 0;font-size:19px}
+</style>
 </head>
 <body>
 
@@ -149,7 +156,8 @@
   <p class="hint">(go on, poke the tape)</p>
 
   <p class="lede">A healthier, probiotic take on cream cheese. Thick, tangy labneh from a family recipe out of Syria and Lebanon, made by three friends at Georgia Tech.</p>
-  <div class="sticker tape"><span class="dot" aria-hidden="true"></span>Right now: bringing it to production</div>
+  <a class="btn ink getlist" href="waitlist.html">Join the waitlist</a>
+  <p class="getlist-note"><span class="dot" aria-hidden="true"></span>Hand delivered in San Juan and Miami</p>
 </header>
 
 <div class="marq tape" aria-hidden="true">
