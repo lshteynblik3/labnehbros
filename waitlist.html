@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Waitlist | Labneh Bros</title>
+<meta name="description" content="Get on the list for homemade labneh, hand delivered in San Juan and Miami.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fdfcf8">
+<meta property="og:title" content="Labneh Bros delivery waitlist">
+<meta property="og:description" content="Homemade labneh, hand delivered in San Juan and Miami. First come, first served.">
+<meta property="og:image" content="https://labnehbros.com/og.png">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wl{max-width:600px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px 80px}
+.wl h1{font-size:clamp(40px,7vw,60px)}
+.wl .sub{font-size:21px;color:var(--soft);margin:10px 0 40px}
+.wl fieldset{border:0;padding:0;margin:0 0 22px}
+.wl input[type=tel]{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fdfcf8;border:2.5px solid var(--ink);border-radius:10px 6px 12px 7px;padding:10px 12px;min-height:48px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick label{position:relative;margin:0;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:block;text-align:center;font-size:24px;padding:11px 8px 13px;border:2.5px solid var(--ink);border-radius:10px 6px 12px 7px;background:#fdfcf8}
+.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--acc);outline-offset:3px}
+.tubrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px}
+.tubrow b{font-family:"Gochi Hand",cursive;font-weight:400;font-size:22px;line-height:1.1}
+.pick.three{grid-template-columns:repeat(3,56px);gap:8px;flex:none}
+.wl .btn{width:100%;font-size:25px;min-height:56px;transform:none}
+.wl .fine{font-size:16px;color:var(--soft);margin:14px 0 0}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="./" class="brand" aria-label="Labneh Bros home"><img src="tape.webp" alt="Labneh Bros" width="600" height="164"></a>
+</nav>
+
+<main class="wl">
+  <h1>Get on the list</h1>
+  <p class="sub">We make labneh in small batches and hand deliver it in San Juan and Miami. First come, first served. When it's your turn, we'll text you.</p>
+
+  <form class="lb" data-sheet="Delivery" data-to="email" data-subject="Labneh delivery waitlist" data-thanks="You're on the list!" data-sent="We'll text you when it's your turn. Hang tight." novalidate>
+    <fieldset class="field">
+      <legend>Where are you?</legend>
+      <div class="pick">
+        <label><input type="radio" name="city" value="San Juan" required><span>San Juan</span></label>
+        <label><input type="radio" name="city" value="Miami" required><span>Miami</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="field" id="tubs">
+      <legend>Pick your tubs <span class="opt">(8 oz each, 2 total)</span></legend>
+      <div class="tubrow" role="radiogroup" aria-labelledby="t-classic">
+        <b id="t-classic">Classic</b>
+        <div class="pick three">
+          <label><input type="radio" name="classic" value="0"><span>0</span></label>
+          <label><input type="radio" name="classic" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="classic" value="2"><span>2</span></label>
+        </div>
+      </div>
+      <div class="tubrow" role="radiogroup" aria-labelledby="t-honey">
+        <b id="t-honey">Honey Truffle</b>
+        <div class="pick three">
+          <label><input type="radio" name="honey_truffle" value="0" checked><span>0</span></label>
+          <label><input type="radio" name="honey_truffle" value="1"><span>1</span></label>
+          <label><input type="radio" name="honey_truffle" value="2"><span>2</span></label>
+        </div>
+      </div>
+    </fieldset>
+    <div class="field"><label for="w-name">Name</label><input type="text" id="w-name" name="name" autocomplete="name" maxlength="80" required></div>
+    <div class="field"><label for="w-phone">Phone</label><input type="tel" id="w-phone" name="phone" autocomplete="tel" maxlength="30" pattern="[0-9 .+\(\)\-]{10,}" title="Your phone number with area code" required></div>
+    <div class="field"><label for="w-address">Delivery address</label><input type="text" id="w-address" name="address" autocomplete="street-address" maxlength="200" placeholder="Street, apt or unit" required></div>
+    <fieldset class="field">
+      <legend>Vote for our next flavor <span class="opt">(optional)</span></legend>
+      <div class="pick">
+        <label><input type="radio" name="next_flavor" value="Guava"><span>Guava</span></label>
+        <label><input type="radio" name="next_flavor" value="Passion Fruit"><span>Passion Fruit</span></label>
+      </div>
+    </fieldset>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn ink" type="submit">save my spot</button>
+    <p class="status" role="status" aria-live="polite"></p>
+    <p class="fine">No payment now. Made in our home kitchen. Contains milk. We'll only use your number and address to bring your labneh.</p>
+  </form>
+</main>
+
+<footer>
+  <img src="tape.webp" alt="Labneh Bros" width="600" height="164">
+  <span>© <span id="yr">2026</span> Labneh Bros · <a href="https://www.instagram.com/labnehbros/" rel="me">Instagram</a> · <a href="contact.html">Contact</a></span>
+</footer>
+
+<script src="site.js"></script>
+<script>
+// 2 tubs total: going over lowers the other flavor; at least 1 is required
+{
+  const MAX = 2, box = document.getElementById("tubs"), names = ["classic", "honey_truffle"];
+  const picked = n => Number(box.querySelector(`[name=${n}]:checked`).value);
+  const check = () => box.querySelector("input").setCustomValidity(names.some(picked) ? "" : "Pick at least one tub.");
+  box.addEventListener("change", e => {
+    const other = names.find(n => n !== e.target.name), room = MAX - picked(e.target.name);
+    if (picked(other) > room) box.querySelector(`[name=${other}][value="${room}"]`).checked = true;
+    check();
+  });
+  check(); addEventListener("pageshow", check);
+}
+</script>
+</body>
+</html>
