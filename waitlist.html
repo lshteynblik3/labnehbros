@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delivery Waitlist | Labneh Bros</title>
-<meta name="description" content="Get on the list for homemade labneh, hand delivered in San Juan and Miami.">
+<title>Order Labneh | Labneh Bros</title>
+<meta name="description" content="Order homemade labneh, hand delivered in Miami and San Juan until January 8.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fdfcf8">
-<meta property="og:title" content="Labneh Bros delivery waitlist">
-<meta property="og:description" content="Homemade labneh, hand delivered in San Juan and Miami. First come, first served.">
+<meta property="og:title" content="Order from Labneh Bros">
+<meta property="og:description" content="Homemade labneh, hand delivered in Miami and San Juan until January 8. First come, first served.">
 <meta property="og:image" content="https://labnehbros.com/og.png">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -42,10 +42,10 @@
 </nav>
 
 <main class="wl">
-  <h1>Get on the list</h1>
-  <p class="sub">We make labneh in small batches and hand deliver it in San Juan and Miami. First come, first served. When it's your turn, we'll text you.</p>
+  <h1>Order now!!</h1>
+  <p class="sub">Labneh available in Miami and San Juan until January 8. We make it in small batches and hand deliver it, first come, first served. We'll text you when it's ready.</p>
 
-  <form class="lb" data-sheet="Delivery" data-to="email" data-subject="Labneh delivery waitlist" data-thanks="You're on the list!" data-sent="We'll text you when it's your turn. Hang tight." novalidate>
+  <form class="lb" data-sheet="Delivery" data-to="email" data-subject="Labneh order" data-thanks="We got your order!" data-sent="We'll text you when it's ready. Hang tight." novalidate>
     <fieldset class="field">
       <legend>Where are you?</legend>
       <div class="pick">
@@ -83,7 +83,7 @@
       </div>
     </fieldset>
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn ink" type="submit">save my spot</button>
+    <button class="btn ink" type="submit">place my order</button>
     <p class="status" role="status" aria-live="polite"></p>
     <p class="fine">No payment now. Made in our home kitchen. Contains milk. We'll only use your number and address to bring your labneh.</p>
   </form>
@@ -95,7 +95,7 @@
 </footer>
 
 <script>
-// this page's signups go to the "Labneh Bros Waitlist" Sheet instead of the one site.js uses
+// this page's orders go to the "Labneh Bros Waitlist" Sheet instead of the one site.js uses
 {
   const SHEET = "https://script.google.com/macros/s/AKfycbxYM-cYm3Jmttq4OTQIhSIIi4sfrQDeFA-aIhJ94__EtfqHvHHTNYwjAQTh-2ifW3on/exec", send = window.fetch;
   window.fetch = (url, opts) => send(String(url).startsWith("https://script.google.com/") ? SHEET : url, opts);
